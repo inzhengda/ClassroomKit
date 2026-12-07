@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="yingzhengda.online 在线工具集：课堂互动教学、报价拍照生成 Excel、拙政园公开课展示、赵州桥 SVG 结构图解等实用小工具的集合入口。">
-<title>应正大 · 在线工具集</title>
+<meta name="description" content="yingzhengda.online 在线工具集：课堂互动教学主工具，历史课程素材与个人工具归档。">
+<title>在线工具集</title>
 <style>
   :root {
     --bg: #070b14;
@@ -30,17 +30,8 @@
   }
 
   /* ===== 背景层：极光 + 粒子 ===== */
-  #particles {
-    position: fixed; inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .aurora {
-    position: fixed; inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .aurora i {
     position: absolute;
     border-radius: 50%;
@@ -92,7 +83,7 @@
     display: flex;
     flex-direction: column;
   }
-  header { padding: 72px 0 10px; }
+  header { padding: 64px 0 6px; }
   .badge {
     display: inline-flex;
     align-items: center;
@@ -113,10 +104,7 @@
     box-shadow: 0 0 8px var(--green);
     animation: pulse 2.2s ease-in-out infinite;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .35; }
-  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   h1 {
     font-size: clamp(30px, 6vw, 44px);
     font-weight: 800;
@@ -136,16 +124,6 @@
     max-width: 540px;
     font-size: 16px;
   }
-  .meta-strip {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: 26px;
-    font-size: 13px;
-    color: var(--text-sub);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .meta-strip b { color: var(--text); font-weight: 600; }
 
   .section-label {
     display: flex;
@@ -154,7 +132,7 @@
     font-size: 13px;
     color: var(--text-sub);
     letter-spacing: .18em;
-    margin: 52px 0 18px;
+    margin: 44px 0 16px;
   }
   .section-label::after {
     content: "";
@@ -162,16 +140,13 @@
     height: 1px;
     background: linear-gradient(90deg, rgba(255,255,255,.14), transparent);
   }
+  .section-label .zh { color: var(--text); font-weight: 600; letter-spacing: .08em; }
 
   /* ===== 工具卡片 ===== */
-  .tools {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 600px) {
     .tools { grid-template-columns: 1fr; }
-    header { padding-top: 48px; }
+    header { padding-top: 44px; }
   }
   .tool-card {
     position: relative;
@@ -190,13 +165,8 @@
     transform: translateY(16px);
     animation: rise .6s ease forwards;
   }
-  .tool-card:nth-child(2) { animation-delay: .12s; }
-  .tool-card:nth-child(3) { animation-delay: .24s; }
-  .tool-card:nth-child(4) { animation-delay: .36s; }
-  .tool-card:nth-child(5) { animation-delay: .48s; }
-  @keyframes rise {
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .tools .tool-card:nth-child(2) { animation-delay: .12s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
   .tool-card::before {
     content: "";
     position: absolute;
@@ -216,11 +186,7 @@
   .tool-card.amber  { --glow: rgba(251,191,36,.55);  --glow-shadow: rgba(251,191,36,.2); }
   .tool-card.green  { --glow: rgba(52,211,153,.55);  --glow-shadow: rgba(52,211,153,.2); }
   .tool-card.violet { --glow: rgba(167,139,250,.55); --glow-shadow: rgba(167,139,250,.2); }
-  .tool-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .tool-head { display: flex; align-items: center; gap: 12px; }
   .tool-icon {
     width: 42px; height: 42px;
     border-radius: 12px;
@@ -249,12 +215,7 @@
     line-height: 1.65;
     min-height: 66px;
   }
-  .tool-foot {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .tool-foot { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; }
   .tool-path {
     font-size: 12.5px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -267,12 +228,32 @@
   .amber .tool-path { color: var(--amber); }
   .green .tool-path { color: var(--green); }
   .violet .tool-path { color: var(--violet); }
-  .tool-arrow {
-    color: var(--text-sub);
-    transition: transform .22s ease, color .22s ease;
-    font-size: 17px;
-  }
+  .tool-arrow { color: var(--text-sub); transition: transform .22s ease, color .22s ease; font-size: 17px; }
   a.tool-card:hover .tool-arrow { transform: translateX(4px); color: var(--text); }
+
+  /* ===== 主入口大卡 ===== */
+  .tool-card.hero {
+    padding: 28px 26px 24px;
+    border-color: rgba(79,216,235,.28);
+    background: linear-gradient(135deg, rgba(79,216,235,.08), rgba(167,139,250,.05) 60%, var(--card));
+  }
+  .hero .tool-icon { width: 56px; height: 56px; font-size: 28px; border-radius: 14px; }
+  .hero .tool-name { font-size: 21px; }
+  .hero .tool-desc { min-height: 0; font-size: 14.5px; max-width: 560px; }
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--cyan);
+    border: 1px solid rgba(79,216,235,.35);
+    background: rgba(79,216,235,.08);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 10px;
+    vertical-align: 3px;
+  }
+  .hero .tool-foot { margin-top: 18px; }
 
   .tool-card.placeholder {
     border-style: dashed;
@@ -314,46 +295,27 @@
     <header>
       <div class="badge"><span class="dot"></span><span>yingzhengda.online</span></div>
       <h1><span>一个域名，</span><span class="grad">一箱工具</span></h1>
-      <p class="intro"><span>把日常做的实用小工具放在这里，按路径分发，随取随用。每个工具都是一个独立入口。</span></p>
-      <div class="meta-strip">
-        <span><b>4</b> 个工具已上线</span>
-        <span><b>1</b> 个域名</span>
-        <span>持续更新中</span>
-      </div>
+      <p class="intro"><span>课堂互动教学是这里的主工具；历史课程素材与个人小工具分区归档，随取随用。</span></p>
     </header>
 
-    <div class="section-label"><span>TOOLS · 工具入口</span></div>
+    <div class="section-label"><span class="zh"><span>主入口</span></span><span>MAIN</span></div>
+    <a class="tool-card hero cyan" href="classroom/">
+      <div class="tool-head">
+        <div class="tool-icon"><span>🎓</span></div>
+        <div>
+          <div class="tool-name"><span>课堂互动工具</span><span class="hero-chip"><span>主工具</span></span></div>
+          <div class="tool-tag"><span>嘉游助手</span></div>
+        </div>
+      </div>
+      <p class="tool-desc"><span>面向课堂的互动教学工具：随机点名、小组分组、课堂计时、积分排行，课堂环节一站搞定。</span></p>
+      <div class="tool-foot">
+        <span class="tool-path"><span>/classroom/</span></span>
+        <span class="tool-arrow"><span>进入工具 →</span></span>
+      </div>
+    </a>
+
+    <div class="section-label"><span class="zh"><span>历史课程素材</span></span><span>COURSE ARCHIVE</span></div>
     <div class="tools">
-      <a class="tool-card cyan" href="classroom/">
-        <div class="tool-head">
-          <div class="tool-icon"><span>🎓</span></div>
-          <div>
-            <div class="tool-name"><span>课堂互动工具</span></div>
-            <div class="tool-tag"><span>嘉游助手</span></div>
-          </div>
-        </div>
-        <p class="tool-desc"><span>面向课堂的互动教学工具：随机点名、小组分组、课堂计时、积分排行，课堂环节一站搞定。</span></p>
-        <div class="tool-foot">
-          <span class="tool-path"><span>/classroom/</span></span>
-          <span class="tool-arrow"><span>→</span></span>
-        </div>
-      </a>
-
-      <a class="tool-card amber" href="quote/">
-        <div class="tool-head">
-          <div class="tool-icon"><span>📷</span></div>
-          <div>
-            <div class="tool-name"><span>报价填表</span></div>
-            <div class="tool-tag"><span>拍照生成 Excel</span></div>
-          </div>
-        </div>
-        <p class="tool-desc"><span>手写报价单拍照上传，视觉模型自动识别，校对后一键导出模板级 Excel。支持粘贴识别文本与手动填写。</span></p>
-        <div class="tool-foot">
-          <span class="tool-path"><span>/quote/</span></span>
-          <span class="tool-arrow"><span>→</span></span>
-        </div>
-      </a>
-
       <a class="tool-card green" href="zhuozhengyuan/">
         <div class="tool-head">
           <div class="tool-icon"><span>🏯</span></div>
@@ -374,12 +336,30 @@
           <div class="tool-icon"><span>🌉</span></div>
           <div>
             <div class="tool-name"><span>赵州桥 · 半剖</span></div>
-            <div class="tool-tag"><span>SVG 结构图解</span></div>
+            <div class="tool-tag"><span>SVG 图解 · 深/浅双主题</span></div>
           </div>
         </div>
-        <p class="tool-desc"><span>纯 SVG 绘制的赵州桥半剖结构展示：敞肩拱券、护拱与剖面构造，工程制图风格的结构图解。</span></p>
+        <p class="tool-desc"><span>纯 SVG 绘制的赵州桥半剖结构展示：敞肩拱券、护拱与剖面构造，页内可一键切换深色 / 浅色主题。</span></p>
         <div class="tool-foot">
           <span class="tool-path"><span>/zhaozhouqiao/</span></span>
+          <span class="tool-arrow"><span>→</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label"><span class="zh"><span>个人工具</span></span><span>PERSONAL</span></div>
+    <div class="tools">
+      <a class="tool-card amber" href="quote/">
+        <div class="tool-head">
+          <div class="tool-icon"><span>📷</span></div>
+          <div>
+            <div class="tool-name"><span>报价填表</span></div>
+            <div class="tool-tag"><span>拍照生成 Excel</span></div>
+          </div>
+        </div>
+        <p class="tool-desc"><span>手写报价单拍照上传，视觉模型自动识别，校对后一键导出模板级 Excel。支持粘贴识别文本与手动填写。</span></p>
+        <div class="tool-foot">
+          <span class="tool-path"><span>/quote/</span></span>
           <span class="tool-arrow"><span>→</span></span>
         </div>
       </a>
@@ -391,7 +371,7 @@
     </div>
 
     <footer>
-      <span>© 2026 应正大</span>
+      <span>© 2026 在线工具集</span>
       <span>powered by GitHub Pages</span>
     </footer>
   </div>
