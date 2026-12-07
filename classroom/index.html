@@ -375,6 +375,106 @@
     .toast.success { color: #04180F; }
     .fullscreen-overlay { background: rgba(4,7,15,.97); }
     .group-card:hover { box-shadow: 0 0 20px -6px rgba(167,139,250,.3); }
+
+    /* ===== 新增组件：头部工具条 / 固定小组 / 量规 / 台账 / 全员作答 / 流程 / 投影 ===== */
+    .header-actions { position: absolute; top: 18px; right: 20px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 60%; }
+    .header-actions .help-btn { position: static; padding: 7px 13px; font-size: .8rem; }
+    .help-btn.active { color: #04121A; background: var(--primary); border-color: var(--primary); }
+    .fixed-group-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fixed-chip { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(167,139,250,.3); border-radius: var(--radius-md); font-size: .85rem; }
+    .fixed-chip > span:first-child { cursor: pointer; font-weight: 700; color: var(--accent-light); }
+    .fixed-chip > span:first-child:hover { text-decoration: underline; }
+    .fixed-chip .remove { cursor: pointer; color: var(--text-muted); font-size: .8rem; padding: 0 2px; }
+    .fixed-chip .remove:hover { color: var(--danger); }
+    .role-tag { display: inline-block; padding: 2px 8px; margin-left: 6px; background: rgba(79,216,235,.15); color: var(--primary-light); border-radius: 10px; font-size: .7rem; }
+    .group-card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .group-card-actions .btn { padding: 5px 10px; font-size: .75rem; }
+    .quick-score-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding: 12px 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .quick-score-label { font-size: .85rem; color: var(--text-secondary); font-weight: 600; }
+    .multi-score-panel { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .fs-score-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); }
+    .rubric-dim { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .rubric-dim-name { font-weight: 600; color: var(--text-primary); }
+    .rubric-scale { display: flex; gap: 6px; }
+    .rubric-score-btn { width: 38px; height: 38px; border: 1.5px solid var(--border); background: rgba(0,0,0,.3); color: var(--text-secondary); border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; transition: var(--transition); }
+    .rubric-score-btn:hover { border-color: var(--primary); color: var(--primary-light); }
+    .rubric-score-btn.active { background: var(--primary); color: #04121A; border-color: var(--primary); }
+    .rubric-type-btn.active { background: rgba(79,216,235,.2); border-color: var(--primary); color: var(--primary-light); }
+    .ledger-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .ledger-table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 640px; }
+    .ledger-table th, .ledger-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    .ledger-table th { background: rgba(255,255,255,.05); color: var(--primary-light); font-weight: 600; position: sticky; top: 0; }
+    .ledger-table td.num { text-align: center; color: var(--text-secondary); }
+    .ledger-table td.num b { color: var(--secondary); font-size: 1rem; }
+    .ledger-table tbody tr:hover { background: rgba(79,216,235,.05); }
+    .ledger-table .empty { text-align: center; color: var(--text-muted); padding: 24px; }
+    .record-list { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; }
+    .record-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(0,0,0,.22); border-radius: var(--radius-sm); font-size: .85rem; flex-wrap: wrap; }
+    .record-student { font-weight: 700; color: var(--text-primary); }
+    .record-tag { padding: 2px 8px; background: rgba(167,139,250,.15); color: var(--accent-light); border-radius: 8px; font-size: .72rem; }
+    .record-delta { font-weight: 700; }
+    .record-delta.pos { color: var(--success); }
+    .record-delta.neg { color: var(--danger); }
+    .record-note { color: var(--text-secondary); flex: 1; }
+    .record-session { color: var(--text-muted); font-size: .75rem; }
+    .live-url { padding: 4px 10px; background: rgba(0,0,0,.35); border: 1px solid var(--primary); border-radius: var(--radius-sm); color: var(--primary-light); font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
+    .live-question { padding: 16px; background: rgba(0,0,0,.28); border-radius: var(--radius-md); margin-bottom: 14px; }
+    .live-q-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+    .live-q-opts { display: flex; flex-direction: column; gap: 6px; color: var(--text-secondary); }
+    .live-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+    .live-stat { flex: 1; min-width: 100px; text-align: center; padding: 16px; background: rgba(79,216,235,.08); border: 1px solid rgba(79,216,235,.25); border-radius: var(--radius-md); }
+    .live-stat b { display: block; font-size: 1.8rem; color: var(--primary-light); }
+    .live-stat span { font-size: .8rem; color: var(--text-secondary); }
+    .live-dist { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .live-dist-item { padding: 4px 12px; background: rgba(255,255,255,.06); border-radius: 12px; font-size: .85rem; }
+    .live-answer-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .live-answer { padding: 4px 10px; border-radius: 10px; font-size: .8rem; }
+    .live-answer.ok { background: rgba(52,211,153,.15); color: var(--success); }
+    .live-answer.no { background: rgba(248,113,113,.15); color: var(--danger); }
+    .flow-editor { display: flex; flex-direction: column; gap: 8px; }
+    .flow-seg { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.22); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: .85rem; color: var(--text-secondary); }
+    .flow-seg.current { border-color: var(--primary); background: rgba(79,216,235,.1); }
+    .flow-seg input { padding: 6px 10px; font-size: .85rem; }
+    .timer-flash { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: rgba(248,113,113,.0); transition: background .15s; }
+    .timer-flash.on { animation: timerFlash 1.6s ease; }
+    @keyframes timerFlash { 0%,100% { background: rgba(248,113,113,0); } 15%,45%,75% { background: rgba(248,113,113,.35); } 30%,60% { background: rgba(248,113,113,.05); } }
+
+    /* ===== 投影模式：浅色高对比，适合明亮教室 ===== */
+    body.projection { background: #F4F6FB; color: #1A2233; }
+    body.projection .bg-aurora, body.projection .bg-grid, body.projection #particles { display: none; }
+    body.projection .app-header { background: linear-gradient(135deg, #0E7490, #155E75); border-color: #0E7490; }
+    body.projection .app-header h1 .grad-text { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; }
+    body.projection .app-header p { color: rgba(255,255,255,.85); }
+    body.projection .back-home { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.12); }
+    body.projection .header-actions .help-btn { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.12); }
+    body.projection .class-management, body.projection .tab-nav, body.projection .main-content, body.projection .card { background: #fff; border-color: #D8DEE9; backdrop-filter: none; }
+    body.projection .section-title, body.projection .group-result-title { color: #0E7490; }
+    body.projection .tab-btn { color: #5A6478; }
+    body.projection .tab-btn.active { background: #0E7490; color: #fff; box-shadow: none; }
+    body.projection .class-tab { color: #5A6478; background: #EEF1F7; }
+    body.projection .class-tab.active { background: #CFFAFE; border-color: #0E7490; color: #0E7490; }
+    body.projection input, body.projection textarea, body.projection select { background: #fff; border-color: #C3CAD9; color: #1A2233; }
+    body.projection .group-card, body.projection .question-form, body.projection .subject-bar, body.projection .leaderboard, body.projection .random-quiz-section, body.projection .rollcall-display, body.projection .timer-display, body.projection .live-question, body.projection .flow-seg, body.projection .record-item, body.projection .fixed-chip { background: #F7F9FC; border-color: #D8DEE9; box-shadow: none; }
+    body.projection .rollcall-display { border-color: #D97706; }
+    body.projection .rollcall-result .name-item { color: #B45309; text-shadow: none; font-size: 4rem; }
+    body.projection .timer-display { border-color: #0E7490; }
+    body.projection .timer-display .time { color: #0E7490; text-shadow: none; }
+    body.projection .timer-display.warning .time { color: #D97706; text-shadow: none; }
+    body.projection .timer-display.danger .time { color: #DC2626; text-shadow: none; }
+    body.projection .group-card .group-header { color: #6D28D9; }
+    body.projection .group-card .student-name, body.projection .record-note, body.projection .hint { color: #5A6478; }
+    body.projection .ledger-table th { background: #EEF1F7; color: #0E7490; }
+    body.projection .ledger-table td.num b { color: #B45309; }
+    body.projection .modal, body.projection .help-modal-content { background: #fff; border-color: #D8DEE9; color: #1A2233; }
+    body.projection .modal p, body.projection .help-section p { color: #5A6478; }
+    body.projection .help-code { background: #F1F5F9; color: #1A2233; }
+    body.projection .student-item { border-color: #E5E9F0; }
+    body.projection .student-item:nth-child(even) { background: #F7F9FC; }
+    body.projection .btn-ghost { color: #5A6478; border-color: #C3CAD9; }
+    body.projection .fullscreen-overlay { background: #fff; }
+    body.projection .fullscreen-question, body.projection .fullscreen-question .question-text { color: #1A2233; }
+    body.projection .fullscreen-question .option-item { background: #EEF1F7; color: #1A2233; }
+    body.projection .fullscreen-close, body.projection .fullscreen-nav button { color: #fff; }
     </style>
 </head>
 <body>
@@ -386,8 +486,14 @@
         <header class="app-header">
             <a class="back-home" href="../"><span>← 返回工具集</span></a>
             <h1>🎓 <span class="grad-text">嘉游助手 - 课堂互动教学工具</span></h1>
-            <p>班级管理 · 随机点名 · 题目互动 · 课堂计时</p>
-            <button class="help-btn" onclick="openHelpModal()">📖 使用说明</button>
+            <p>班级管理 · 随机点名 · 题目互动 · 课堂计时 · 评价台账</p>
+            <div class="header-actions">
+                <button class="help-btn" onclick="openHelpModal()">📖 使用说明</button>
+                <button class="help-btn" id="projectionBtn" onclick="toggleProjection()">📽 投影模式</button>
+                <button class="help-btn" onclick="exportData()">⬇ 导出数据</button>
+                <button class="help-btn" onclick="document.getElementById('importFile').click()">⬆ 导入数据</button>
+                <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(this)">
+            </div>
         </header>
 
         <section class="class-management">
@@ -400,9 +506,11 @@
 
         <nav class="tab-nav">
             <button class="tab-btn active" data-tab="students">📋 学生名单</button>
-            <button class="tab-btn" data-tab="groups">👥 随机分组</button>
+            <button class="tab-btn" data-tab="groups">👥 分组实训</button>
             <button class="tab-btn" data-tab="rollcall">🎲 随机点名</button>
             <button class="tab-btn" data-tab="questions">📝 题目互动</button>
+            <button class="tab-btn" data-tab="live">📡 全员作答</button>
+            <button class="tab-btn" data-tab="ledger">📒 评价台账</button>
             <button class="tab-btn" data-tab="timer">⏱️ 课堂计时</button>
         </nav>
 
@@ -430,8 +538,13 @@
 
             <!-- Groups -->
             <div class="tab-content" id="tab-groups">
-                <h2 class="section-title">👥 随机分组</h2>
+                <h2 class="section-title">👥 分组与实训小组</h2>
                 <div class="card">
+                    <div class="section-title" style="font-size: 1rem;">📌 固定小组（学期稳定 · 含角色）</div>
+                    <div class="fixed-group-bar" id="fixedGroupBar"></div>
+                </div>
+                <div class="card">
+                    <div class="section-title" style="font-size: 1rem;">🎲 随机分组（临时活动）</div>
                     <div class="group-mode-row">
                         <div class="group-mode-select">
                             <button class="group-mode-btn active" data-mode="byCount" onclick="setGroupMode('byCount')">按每组人数</button>
@@ -609,6 +722,63 @@ D. 以上都是
                 </div>
             </div>
 
+            <!-- Live (全员作答) -->
+            <div class="tab-content" id="tab-live">
+                <h2 class="section-title">📡 全员作答</h2>
+                <div id="liveSetup" class="card">
+                    <div class="section-title" style="font-size: 1rem;">🔌 启用学生端（局域网模式）</div>
+                    <p class="hint" style="margin-bottom: 12px;">纯网页版无法跨设备通信。在教室电脑上运行本地服务后，学生用手机连同一 WiFi 即可全员作答，教师端实时看到正确率。</p>
+                    <div class="help-code" style="margin-bottom: 12px;">第一步：下载课堂工具文件夹（含 server.py）
+第二步：在文件夹里运行  python3 server.py
+第三步：浏览器打开提示的 http://127.0.0.1:8788
+第四步：把学生端地址告诉学生（同一 WiFi）</div>
+                    <div class="flex gap-12">
+                        <a class="btn btn-primary" href="server.py" download>⬇ 下载 server.py</a>
+                        <a class="btn btn-ghost" href="student.html" target="_blank">预览学生端页面</a>
+                    </div>
+                    <div class="help-tip" style="margin-top: 12px;">检测到本地服务后，本页会自动切换为「作答控制台」。当前为纯网页演示模式。</div>
+                </div>
+                <div id="liveConsole" class="card" style="display:none;">
+                    <div class="flex gap-12" style="align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+                        <span class="student-count-badge" id="liveStatusBadge">服务已连接</span>
+                        <span class="hint">学生端地址：</span>
+                        <code class="live-url" id="liveUrl"></code>
+                    </div>
+                    <div class="row-actions" style="margin-bottom:14px;">
+                        <button class="btn btn-primary" onclick="livePushCurrent()">📤 发布当前题目给学生</button>
+                        <button class="btn btn-ghost" onclick="liveCloseSession()">⏹ 结束本题</button>
+                    </div>
+                    <div id="liveQuestion" class="live-question"></div>
+                    <div class="live-stats" id="liveStats"></div>
+                    <div class="live-answers" id="liveAnswers"></div>
+                </div>
+            </div>
+
+            <!-- Ledger (评价台账) -->
+            <div class="tab-content" id="tab-ledger">
+                <h2 class="section-title">📒 学生评价台账</h2>
+                <div class="card">
+                    <div class="flex gap-12" style="align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+                        <label style="font-weight:600;">当前课次：</label>
+                        <input type="text" id="sessionLabelInput" style="width:160px;" placeholder="如：3月5日 第2节">
+                        <button class="btn btn-ghost btn-sm" onclick="newSession()">＋ 新课次</button>
+                        <select id="ledgerFilter" onchange="renderLedger()" style="width:150px;">
+                            <option value="all">全部课次</option>
+                            <option value="current">仅当前课次</option>
+                        </select>
+                        <button class="btn btn-secondary btn-sm" onclick="exportGradeCSV()">⬇ 导出成绩册 CSV</button>
+                    </div>
+                    <div class="hint" style="margin-bottom:12px;">点名/答题后可一键记分；实训表现用「量规评价」按维度打分。所有记录按学生累计，可导出 Excel 成绩册。</div>
+                    <div class="ledger-table-wrap">
+                        <table class="ledger-table" id="ledgerTable"></table>
+                    </div>
+                </div>
+                <div class="card mt-24">
+                    <div class="section-title" style="font-size: 1rem;">🕘 最近记录</div>
+                    <div class="record-list" id="recordList"></div>
+                </div>
+            </div>
+
             <!-- Timer -->
             <div class="tab-content" id="tab-timer">
                 <h2 class="section-title">⏱️ 课堂计时</h2>
@@ -617,6 +787,7 @@ D. 以上都是
                         <div class="timer-mode-group">
                             <button class="timer-mode-btn active" data-mode="countdown" onclick="setTimerMode('countdown')">倒计时</button>
                             <button class="timer-mode-btn" data-mode="countup" onclick="setTimerMode('countup')">正计时</button>
+                            <button class="timer-mode-btn" data-mode="flow" onclick="setTimerMode('flow')">课堂流程</button>
                         </div>
                         <div class="timer-presets" id="timerPresets">
                             <button class="timer-preset-btn" onclick="setTimerPreset(30)">30秒</button>
@@ -636,7 +807,18 @@ D. 以上都是
                     <div class="timer-actions">
                         <button class="btn btn-secondary" id="timerStartBtn" onclick="startTimer()">▶ 开始</button>
                         <button class="btn btn-ghost" onclick="resetTimer()">⟳ 重置</button>
+                        <button class="btn btn-ghost" id="timerNextBtn" onclick="nextFlowSegment()" style="display:none;">⏭ 下一环节</button>
                     </div>
+                </div>
+                <div class="card mt-24" id="flowCard" style="display:none;">
+                    <div class="section-title" style="font-size:1rem;">🧩 课型流程预设</div>
+                    <div class="flex gap-8" style="margin-bottom:12px; flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-ghost" onclick="loadFlowPreset('标准课')">标准课</button>
+                        <button class="btn btn-sm btn-ghost" onclick="loadFlowPreset('实训课')">实训课</button>
+                        <button class="btn btn-sm btn-ghost" onclick="loadFlowPreset('讲解训练')">讲解训练</button>
+                    </div>
+                    <div class="flow-editor" id="flowEditor"></div>
+                    <div class="hint" style="margin-top:10px;">每个环节独立倒计时，结束自动进入下一环节并提示。可增删环节、改名称与时长。</div>
                 </div>
             </div>
         </main>
@@ -650,7 +832,7 @@ D. 以上都是
             <p id="confirmMessage">确定要执行此操作吗？</p>
             <div class="modal-actions">
                 <button class="btn btn-ghost" onclick="closeModal()">取消</button>
-                <button class="btn btn-danger" id="confirmBtn" onclick="confirmAction()">确认</button>
+                <button class="btn btn-danger" id="confirmBtn">确认</button>
             </div>
         </div>
     </div>
@@ -674,20 +856,53 @@ D. 以上都是
         </div>
     </div>
 
+    <!-- 量规评价弹窗 -->
+    <div class="modal-overlay" id="rubricModal">
+        <div class="modal" style="max-width:520px;">
+            <h3 id="rubricTitle">量规评价</h3>
+            <div class="flex gap-8" style="margin-bottom:14px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-ghost rubric-type-btn active" data-rubric="导游讲解" onclick="setRubricType('导游讲解')">导游讲解</button>
+                <button class="btn btn-sm btn-ghost rubric-type-btn" data-rubric="服务实训" onclick="setRubricType('服务实训')">服务实训</button>
+            </div>
+            <div id="rubricDims"></div>
+            <div class="question-form-row mt-16">
+                <label>评语（可选）：</label>
+                <input type="text" id="rubricNote" placeholder="如：讲解流畅，注意与游客眼神交流">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="closeRubric()">取消</button>
+                <button class="btn btn-primary" onclick="submitRubric()">记录评价</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 计时结束全屏闪烁 -->
+    <div class="timer-flash" id="timerFlash"></div>
+
     <script>
-        const STORAGE_KEY = 'classroom_tool_v6';
+        const STORAGE_KEY = 'classroom_tool_v7';
+        const LEGACY_KEY = 'classroom_tool_v6';
         const MAX_CLASSES = 10;
+
+        /* 旅游专业评价量规模板：维度 + 1~5 分 */
+        const RUBRICS = {
+            '导游讲解': ['内容准确', '语言表达', '仪态仪表', '应变能力'],
+            '服务实训': ['服务规范', '服务态度', '技能操作', '应变能力']
+        };
+        const GROUP_ROLES = ['前台接待', '客人', '观察员', '导游', '游客', '记录员'];
 
         let appData = {
             classes: [],
             currentClassId: null,
-            subjects: ['会计事务', '电子商务', '电子技术', '服装', '动漫', '旅游', '计算机', '机电技术', '语文', '数学', '英语'],
+            subjects: ['旅游', '导游业务', '旅游地理', '前厅服务', '客房服务', '旅游政策', '服务礼仪', '语文', '数学', '英语'],
             questions: [],
             groupMode: 'byCount',
             rollCallMode: 'list',
             questionType: 'single',
             timerMode: 'countdown',
             groupScores: {},
+            records: [],
+            sessionLabel: '',
             quizQuestions: [],
             currentQuizIndex: 0
         };
@@ -706,7 +921,9 @@ D. 以上都是
 
         function loadData() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                let saved = localStorage.getItem(STORAGE_KEY);
+                let legacy = false;
+                if (!saved) { saved = localStorage.getItem(LEGACY_KEY); legacy = !!saved; }
                 if (saved) {
                     const data = JSON.parse(saved);
                     appData.classes = data.classes || [];
@@ -714,26 +931,50 @@ D. 以上都是
                     appData.subjects = data.subjects || appData.subjects;
                     appData.questions = data.questions || [];
                     appData.groupScores = data.groupScores || {};
+                    appData.records = data.records || [];
+                    appData.sessionLabel = data.sessionLabel || '';
+                    if (legacy) migrateLegacy();
                 }
             } catch (e) {}
+            appData.classes.forEach(c => {
+                if (!c.fixedGroups) c.fixedGroups = [];
+                if (!c.groups) c.groups = [];
+                // 兼容旧版：groups 为二维数组 → 转为对象模型
+                c.groups = c.groups.map(g => Array.isArray(g) ? { id: generateId(), name: '', members: g, roles: {} } : g);
+            });
             if (appData.classes.length === 0) {
-                appData.classes.push({ id: generateId(), name: '默认班级', students: [], groups: [] });
+                appData.classes.push({ id: generateId(), name: '默认班级', students: [], groups: [], fixedGroups: [] });
                 appData.currentClassId = appData.classes[0].id;
             } else if (!appData.currentClassId) {
                 appData.currentClassId = appData.classes[0].id;
             }
+            if (!appData.sessionLabel) appData.sessionLabel = defaultSessionLabel();
+        }
+
+        /* 旧版积分按组序号存储，重分组会错位；迁移时清零并提示，避免错误归属 */
+        function migrateLegacy() {
+            appData.groupScores = {};
+            appData.classes.forEach(c => { c.groups = []; });
+        }
+
+        function defaultSessionLabel() {
+            const d = new Date();
+            return `${d.getMonth() + 1}月${d.getDate()}日`;
         }
 
         function saveData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    version: 7,
                     classes: appData.classes,
                     currentClassId: appData.currentClassId,
                     subjects: appData.subjects,
                     questions: appData.questions,
-                    groupScores: appData.groupScores
+                    groupScores: appData.groupScores,
+                    records: appData.records,
+                    sessionLabel: appData.sessionLabel
                 }));
-            } catch (e) {}
+            } catch (e) { showToast('本地存储已满，请导出备份后清理旧课次', 'error'); }
         }
 
         function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2); }
@@ -757,7 +998,7 @@ D. 以上都是
             const name = input.value.trim();
             if (!name) { showToast('请输入班级名称', 'error'); return; }
             if (appData.classes.length >= MAX_CLASSES) { showToast(`最多添加${MAX_CLASSES}个班级`, 'error'); return; }
-            appData.classes.push({ id: generateId(), name, students: [], groups: [] });
+            appData.classes.push({ id: generateId(), name, students: [], groups: [], fixedGroups: [] });
             appData.currentClassId = appData.classes[appData.classes.length - 1].id;
             input.value = '';
             saveData();
@@ -878,12 +1119,11 @@ D. 以上都是
                 }
             }
 
-            currentClass.groups = groups;
-            initGroupScores(groups);
+            currentClass.groups = groups.map((members, i) => ({ id: generateId(), name: `第 ${i + 1} 组`, members, roles: {} }));
             saveData();
             renderGroups();
             renderLeaderboard();
-            showToast(`已生成 ${groups.length} 个小组`, 'success');
+            showToast(`已生成 ${groups.length} 个小组（积分从 0 开始）`, 'success');
         }
 
         function autoGroupAll() {
@@ -914,8 +1154,7 @@ D. 以上都是
                 index += size;
             }
 
-            currentClass.groups = groups;
-            initGroupScores(groups);
+            currentClass.groups = groups.map((members, i) => ({ id: generateId(), name: `第 ${i + 1} 组`, members, roles: {} }));
             document.getElementById('groupValueInput').value = groupCount;
             setGroupMode('byGroups');
             saveData();
@@ -924,28 +1163,20 @@ D. 以上都是
             showToast(`已将 ${students.length} 名学生分成 ${groups.length} 组`, 'success');
         }
 
-        function initGroupScores(groups) {
+        /* 积分键绑定小组稳定 id（成员快照），重分组不再错位 */
+        function groupScoreKey(group) { return `${appData.currentClassId}::${group.id}`; }
+        function getGroupScore(group) { return appData.groupScores[groupScoreKey(group)] || 0; }
+
+        function updateGroupScore(groupId, delta) {
             const currentClass = getCurrentClass();
             if (!currentClass) return;
-            groups.forEach((group, index) => {
-                const key = `${currentClass.id}-${index}`;
-                if (appData.groupScores[key] === undefined) appData.groupScores[key] = 0;
-            });
-            Object.keys(appData.groupScores).forEach(key => {
-                if (!key.startsWith(currentClass.id)) return;
-                const groupIndex = parseInt(key.split('-')[1]);
-                if (groupIndex >= groups.length) delete appData.groupScores[key];
-            });
-        }
-
-        function updateGroupScore(groupIndex, delta) {
-            const currentClass = getCurrentClass();
-            if (!currentClass || !currentClass.groups[groupIndex]) return;
-            const key = `${currentClass.id}-${groupIndex}`;
-            appData.groupScores[key] = (appData.groupScores[key] || 0) + delta;
-            if (appData.groupScores[key] < 0) appData.groupScores[key] = 0;
+            const group = currentClass.groups.find(g => g.id === groupId);
+            if (!group) return;
+            const key = groupScoreKey(group);
+            appData.groupScores[key] = Math.max(0, (appData.groupScores[key] || 0) + delta);
             saveData();
             renderLeaderboard();
+            renderGroups();
         }
 
         function renderLeaderboard() {
@@ -959,10 +1190,11 @@ D. 以上都是
             }
 
             container.style.display = 'block';
-            const scores = currentClass.groups.map((group, index) => {
-                const key = `${currentClass.id}-${index}`;
-                return { index, score: appData.groupScores[key] || 0, name: `第 ${index + 1} 组`, color: GROUP_COLORS[index % GROUP_COLORS.length] };
-            });
+            const scores = currentClass.groups.map((group, index) => ({
+                id: group.id, score: getGroupScore(group),
+                name: group.name || `第 ${index + 1} 组`,
+                color: GROUP_COLORS[index % GROUP_COLORS.length]
+            }));
             scores.sort((a, b) => b.score - a.score);
 
             listContainer.innerHTML = scores.map((item, rank) => {
@@ -970,12 +1202,12 @@ D. 以上都是
                 return `
                     <div class="leaderboard-item ${rankClass}">
                         <span class="rank">${rank + 1}</span>
-                        <span class="group-name">${item.name}</span>
+                        <span class="group-name">${escapeHtml(item.name)}</span>
                         <span class="score">${item.score}分</span>
                         <div class="score-controls">
-                            <button class="score-btn minus" onclick="updateGroupScore(${item.index}, -1)">-1</button>
-                            <button class="score-btn plus" onclick="updateGroupScore(${item.index}, 1)">+1</button>
-                            <button class="score-btn plus" onclick="updateGroupScore(${item.index}, 5)">+5</button>
+                            <button class="score-btn minus" onclick="updateGroupScore('${item.id}', -1)">-1</button>
+                            <button class="score-btn plus" onclick="updateGroupScore('${item.id}', 1)">+1</button>
+                            <button class="score-btn plus" onclick="updateGroupScore('${item.id}', 5)">+5</button>
                         </div>
                     </div>
                 `;
@@ -997,7 +1229,8 @@ D. 以上都是
             const container = document.getElementById('groupsContainer');
 
             if (!currentClass || currentClass.groups.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>点击上方按钮生成分组</p></div>';
+                container.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>点击上方按钮生成分组，或载入固定小组</p></div>';
+                renderFixedGroupBar();
                 return;
             }
 
@@ -1006,13 +1239,103 @@ D. 以上都是
                     <div class="group-header">
                         <div class="group-header-left">
                             <span class="group-color" style="background: ${GROUP_COLORS[index % GROUP_COLORS.length]}"></span>
-                            第 ${index + 1} 组（${group.length}人）
+                            ${escapeHtml(group.name || `第 ${index + 1} 组`)}（${group.members.length}人）
                         </div>
-                        <span style="color: var(--success); font-size: 0.9rem;">${appData.groupScores[`${currentClass.id}-${index}`] || 0}分</span>
+                        <span style="color: var(--success); font-size: 0.9rem;">${getGroupScore(group)}分</span>
                     </div>
-                    ${group.map(name => `<div class="student-name">${escapeHtml(name)}</div>`).join('')}
+                    ${group.members.map(name => {
+                        const role = group.roles && group.roles[name];
+                        return `<div class="student-name">${escapeHtml(name)}${role ? `<span class="role-tag">${escapeHtml(role)}</span>` : ''}</div>`;
+                    }).join('')}
+                    <div class="group-card-actions">
+                        <button class="btn btn-ghost btn-sm" onclick="drawRoles('${group.id}')">🎭 角色抽签</button>
+                        <button class="btn btn-ghost btn-sm" onclick="saveAsFixed('${group.id}')">💾 存为固定组</button>
+                    </div>
                 </div>
             `).join('');
+            renderFixedGroupBar();
+        }
+
+        /* ===== 固定小组（学期稳定，含组名/成员/角色）===== */
+        function renderFixedGroupBar() {
+            const bar = document.getElementById('fixedGroupBar');
+            if (!bar) return;
+            const currentClass = getCurrentClass();
+            const fixed = (currentClass && currentClass.fixedGroups) || [];
+            if (fixed.length === 0) {
+                bar.innerHTML = '<span class="hint">暂无固定小组。随机分组后点小组卡片上的「存为固定组」，即可保存为学期固定小组。</span>';
+                return;
+            }
+            bar.innerHTML = '<span class="hint">固定小组：</span>' + fixed.map(fg => `
+                <span class="fixed-chip">
+                    <span onclick="loadFixedGroup('${fg.id}')">${escapeHtml(fg.name)}（${fg.members.length}人）</span>
+                    <span class="remove" onclick="event.stopPropagation(); deleteFixedGroup('${fg.id}')">✕</span>
+                </span>
+            `).join('') + '<button class="btn btn-ghost btn-sm" onclick="loadAllFixed()">载入全部固定组</button>';
+        }
+
+        function saveAsFixed(groupId) {
+            const currentClass = getCurrentClass();
+            const group = currentClass.groups.find(g => g.id === groupId);
+            if (!group) return;
+            const name = prompt('给这个固定小组命名（学期内保持不变）：', group.name || `第 ${currentClass.fixedGroups.length + 1} 组`);
+            if (!name) return;
+            currentClass.fixedGroups.push({ id: generateId(), name: name.trim(), members: [...group.members], roles: { ...(group.roles || {}) } });
+            saveData();
+            renderFixedGroupBar();
+            showToast(`已保存固定小组「${name.trim()}」`, 'success');
+        }
+
+        function loadFixedGroup(fixedId) {
+            const currentClass = getCurrentClass();
+            const fg = currentClass.fixedGroups.find(f => f.id === fixedId);
+            if (!fg) return;
+            // 载入为当前活动分组，复用固定组 id → 积分跨课次保留
+            currentClass.groups = [{ id: fg.id, name: fg.name, members: [...fg.members], roles: { ...(fg.roles || {}) } }];
+            saveData();
+            renderGroups();
+            renderLeaderboard();
+            showToast(`已载入固定小组「${fg.name}」`, 'success');
+        }
+
+        function loadAllFixed() {
+            const currentClass = getCurrentClass();
+            if (!currentClass.fixedGroups.length) { showToast('暂无固定小组', 'info'); return; }
+            currentClass.groups = currentClass.fixedGroups.map(fg => ({ id: fg.id, name: fg.name, members: [...fg.members], roles: { ...(fg.roles || {}) } }));
+            saveData();
+            renderGroups();
+            renderLeaderboard();
+            showToast(`已载入 ${currentClass.groups.length} 个固定小组`, 'success');
+        }
+
+        function deleteFixedGroup(fixedId) {
+            const currentClass = getCurrentClass();
+            showConfirm('删除固定小组', '确定删除该固定小组吗？其历史积分仍保留在数据中。', () => {
+                currentClass.fixedGroups = currentClass.fixedGroups.filter(f => f.id !== fixedId);
+                saveData();
+                renderFixedGroupBar();
+                showToast('固定小组已删除', 'info');
+            });
+        }
+
+        /* 组内角色随机抽签（前台/客人/观察员等），不重复分配 */
+        function drawRoles(groupId) {
+            const currentClass = getCurrentClass();
+            const group = currentClass.groups.find(g => g.id === groupId);
+            if (!group) return;
+            const members = [...group.members];
+            for (let i = members.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [members[i], members[j]] = [members[j], members[i]];
+            }
+            group.roles = {};
+            members.forEach((name, i) => { group.roles[name] = GROUP_ROLES[i % GROUP_ROLES.length]; });
+            // 同步回固定组（若该组来自固定组）
+            const fg = currentClass.fixedGroups.find(f => f.id === group.id);
+            if (fg) fg.roles = { ...group.roles };
+            saveData();
+            renderGroups();
+            showToast('角色已随机分配', 'success');
         }
 
         /* Roll Call - Fixed Animation Timing */
@@ -1087,7 +1410,7 @@ D. 以上都是
                         display.innerHTML = `<div class="rollcall-result"><div class="name-item">第${r}排 ${c}号</div><div class="source">座位点名</div></div>`;
                         rollCallHistory.push(finalItem);
                     } else {
-                        display.innerHTML = `<div class="rollcall-result"><div class="name-item">${escapeHtml(finalItem)}</div><div class="source">名单点名</div></div>`;
+                        display.innerHTML = `<div class="rollcall-result"><div class="name-item">${escapeHtml(finalItem)}</div><div class="source">名单点名</div></div>` + quickScoreBar(finalItem);
                         rollCallHistory.push(finalItem);
                     }
 
@@ -1142,7 +1465,8 @@ D. 以上都是
                         return `<div class="name-item">${escapeHtml(item)}</div>`;
                     }
                 }).join('');
-                display.innerHTML = `<div class="rollcall-result">${resultHtml}</div>`;
+                display.innerHTML = `<div class="rollcall-result">${resultHtml}</div>` +
+                    (appData.rollCallMode === 'list' ? '<div class="multi-score-panel">' + results.map(s => quickScoreBar(s)).join('') + '</div>' : '');
 
                 results.forEach(r => { if (!rollCallHistory.includes(r)) rollCallHistory.push(r); });
                 updateRollCallHistory();
@@ -1524,8 +1848,28 @@ D. 以上都是
                 else html += `<div class="answer" id="answerDisplay">正确答案：${escapeHtml(q.answer)}</div>`;
             }
 
+            const cls = getCurrentClass();
+            const studentOpts = cls ? cls.students.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('') : '';
+            html += `<div class="fs-score-row">
+                <select id="fsScoreStudent" style="width:150px;">${studentOpts || '<option value="">无学生</option>'}</select>
+                <button class="btn btn-sm btn-success" onclick="fsScore(1,'答对')">✓ 答对+1</button>
+                <button class="btn btn-sm btn-secondary" onclick="fsScore(2,'精彩')">★ 精彩+2</button>
+                <button class="btn btn-sm btn-ghost" onclick="fsScore(-1,'待改进')">待改进-1</button>
+                <button class="btn btn-sm btn-fullscreen" onclick="fsRubric()">量规评价</button>
+            </div>`;
+
             document.getElementById('fullscreenQuestion').innerHTML = html;
             document.getElementById('fullscreenOverlay').classList.add('active');
+        }
+        function fsScore(delta, note) {
+            const sel = document.getElementById('fsScoreStudent');
+            if (!sel || !sel.value) { showToast('请先选择学生', 'error'); return; }
+            recordQuick(sel.value, delta, note);
+        }
+        function fsRubric() {
+            const sel = document.getElementById('fsScoreStudent');
+            if (!sel || !sel.value) { showToast('请先选择学生', 'error'); return; }
+            openRubric(sel.value);
         }
 
         function toggleAnswer() {
@@ -1558,15 +1902,29 @@ D. 以上都是
             const label = document.getElementById('timerLabel');
             const presets = document.getElementById('timerPresets');
             const customInput = document.getElementById('timerCustomInput');
+            const flowCard = document.getElementById('flowCard');
+            const nextBtn = document.getElementById('timerNextBtn');
             if (mode === 'countdown') {
                 label.textContent = '倒计时模式';
                 presets.style.display = 'flex';
                 customInput.style.display = 'inline-block';
-            } else {
+                flowCard.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else if (mode === 'countup') {
                 label.textContent = '正计时模式';
                 presets.style.display = 'none';
                 customInput.style.display = 'none';
                 customInput.value = '';
+                flowCard.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else {
+                label.textContent = '课堂流程';
+                presets.style.display = 'none';
+                customInput.style.display = 'none';
+                flowCard.style.display = 'block';
+                nextBtn.style.display = 'inline-flex';
+                if (flowSegments.length === 0) loadFlowPreset('标准课');
+                renderFlowEditor();
             }
             resetTimer();
         }
@@ -1591,17 +1949,35 @@ D. 以上都是
                     if (timerSeconds <= 0 && custom) timerSeconds = custom;
                     if (timerSeconds <= 0) { showToast('请设置倒计时时间', 'error'); return; }
                 }
+                if (appData.timerMode === 'flow') {
+                    if (flowSegments.length === 0) { showToast('请先设置流程环节', 'error'); return; }
+                    if (timerSeconds <= 0) timerSeconds = flowSegments[flowIndex].seconds;
+                }
                 timerRunning = true;
                 document.getElementById('timerStartBtn').innerHTML = '⏸ 暂停';
                 timerInterval = setInterval(() => {
-                    if (appData.timerMode === 'countdown') {
+                    if (appData.timerMode === 'countdown' || appData.timerMode === 'flow') {
                         timerSeconds--;
                         if (timerSeconds <= 0) {
                             clearInterval(timerInterval);
                             timerInterval = null;
                             timerRunning = false;
                             document.getElementById('timerStartBtn').innerHTML = '▶ 开始';
-                            showTimerAlert();
+                            if (appData.timerMode === 'flow') {
+                                playBeep(3); flashScreen();
+                                if (flowIndex < flowSegments.length - 1) {
+                                    flowIndex++;
+                                    timerSeconds = flowSegments[flowIndex].seconds;
+                                    renderFlowEditor();
+                                    showToast(`进入环节：${flowSegments[flowIndex].label}`, 'info');
+                                    updateTimerDisplay();
+                                    startTimer();
+                                } else {
+                                    showTimerAlert('全部环节完成！');
+                                }
+                            } else {
+                                showTimerAlert();
+                            }
                         }
                     } else {
                         timerSeconds++;
@@ -1611,12 +1987,30 @@ D. 以上都是
             }
         }
 
+        function nextFlowSegment() {
+            if (appData.timerMode !== 'flow' || flowSegments.length === 0) return;
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; timerRunning = false; document.getElementById('timerStartBtn').innerHTML = '▶ 开始'; }
+            if (flowIndex < flowSegments.length - 1) {
+                flowIndex++;
+                timerSeconds = flowSegments[flowIndex].seconds;
+                renderFlowEditor();
+                updateTimerDisplay();
+                showToast(`进入环节：${flowSegments[flowIndex].label}`, 'info');
+            } else { showToast('已是最后一个环节', 'info'); }
+        }
+
         function resetTimer() {
             if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
             timerRunning = false;
-            timerSeconds = appData.timerMode === 'countdown' ? 300 : 0;
-            const custom = parseInt(document.getElementById('timerCustomInput').value);
-            if (appData.timerMode === 'countdown' && custom) timerSeconds = custom;
+            if (appData.timerMode === 'flow') {
+                flowIndex = 0;
+                timerSeconds = flowSegments.length ? flowSegments[0].seconds : 300;
+                renderFlowEditor();
+            } else {
+                timerSeconds = appData.timerMode === 'countdown' ? 300 : 0;
+                const custom = parseInt(document.getElementById('timerCustomInput').value);
+                if (appData.timerMode === 'countdown' && custom) timerSeconds = custom;
+            }
             document.getElementById('timerStartBtn').innerHTML = '▶ 开始';
             document.querySelectorAll('.timer-preset-btn').forEach(btn => btn.classList.remove('active'));
             updateTimerDisplay();
@@ -1625,24 +2019,30 @@ D. 以上都是
         function updateTimerDisplay() {
             const display = document.getElementById('timerDisplay');
             const timeEl = document.getElementById('timerTime');
+            const labelEl = document.getElementById('timerLabel');
             const mins = Math.floor(Math.abs(timerSeconds) / 60);
             const secs = Math.abs(timerSeconds) % 60;
             const prefix = timerSeconds < 0 ? '-' : '';
             timeEl.textContent = `${prefix}${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (appData.timerMode === 'flow' && flowSegments.length) {
+                labelEl.textContent = `${flowIndex + 1}/${flowSegments.length} · ${flowSegments[flowIndex].label}`;
+            }
             display.classList.remove('warning', 'danger');
-            if (appData.timerMode === 'countdown' && timerRunning) {
+            if ((appData.timerMode === 'countdown' || appData.timerMode === 'flow') && timerRunning) {
                 if (timerSeconds <= 10) display.classList.add('danger');
                 else if (timerSeconds <= 30) display.classList.add('warning');
             }
         }
 
-        function showTimerAlert() {
+        function showTimerAlert(msg) {
+            playBeep(4);
+            flashScreen();
             const modal = document.getElementById('confirmModal');
             document.getElementById('confirmTitle').textContent = '⏱️ 时间到！';
-            document.getElementById('confirmMessage').textContent = '计时结束，请注意！';
+            document.getElementById('confirmMessage').textContent = msg || '计时结束，请注意！';
             document.getElementById('confirmBtn').className = 'btn btn-primary';
             document.getElementById('confirmBtn').textContent = '知道了';
-            document.getElementById('confirmBtn').onclick = () => { closeModal(); resetTimer(); };
+            document.getElementById('confirmBtn').onclick = () => { closeModal(); if (appData.timerMode !== 'flow') resetTimer(); };
             modal.classList.add('active');
         }
 
@@ -1675,23 +2075,23 @@ D. 以上都是
             'overview': `
                 <div class="help-section">
                     <h3>🎯 工具简介</h3>
-                    <p>嘉游助手是一款专为教学场景设计的实用工具，简洁高效，开箱即用。</p>
-                    <p><strong>核心功能</strong>：班级管理、学生点名、分组竞赛、答题互动、课堂计时</p>
-                    <div class="help-tip">数据保存在浏览器本地存储中，关闭浏览器后数据自动保留。无需注册登录，打开即可使用。</div>
+                    <p>嘉游助手面向职高旅游管理专业真实课堂，覆盖「导入→讲解→实训→评价」全流程，强调评价留痕与数据可迁移。</p>
+                    <p><strong>核心功能</strong>：班级管理、固定实训小组、随机点名、答题互动、全员作答、个人评价台账、课堂流程计时</p>
+                    <div class="help-tip">数据保存在浏览器本地。换电脑/换浏览器前，请用右上角「导出数据」备份，再在新环境「导入数据」恢复。</div>
                 </div>
                 <div class="help-section">
                     <h3>🚀 快速开始</h3>
                     <div class="help-subsection">
-                        <h4>第一步：创建班级</h4>
-                        <p>在顶部输入班级名称（如"旅游1班"），点击"+ 新增班级"按钮。支持最多10个班级切换。</p>
+                        <h4>第一步：创建班级、导入学生</h4>
+                        <p>顶部输入班级名称（如"旅游1班"）新增班级；在"📋 学生名单"粘贴姓名（每行一个）导入。</p>
                     </div>
                     <div class="help-subsection">
-                        <h4>第二步：导入学生</h4>
-                        <p>进入"📋 学生名单"页面，在文本框中粘贴或输入学生姓名（每行一个），点击"导入学生"按钮。</p>
+                        <h4>第二步：建立固定实训小组</h4>
+                        <p>"👥 分组实训"随机分组后，点小组卡片「存为固定组」，学期内反复载入，积分跨课次保留；「角色抽签」分配前台/客人/导游等角色。</p>
                     </div>
                     <div class="help-subsection">
-                        <h4>第三步：开始使用</h4>
-                        <p>顶部导航栏有5个模块：学生名单、随机分组、随机点名、题目互动、课堂计时，点击即可切换。</p>
+                        <h4>第三步：上课与评价</h4>
+                        <p>点名/答题后一键记分；实训用「量规评价」按维度打分；所有记录汇入"📒 评价台账"，可导出 Excel 成绩册。</p>
                     </div>
                 </div>
             `,
@@ -1735,6 +2135,13 @@ D. 以上都是
                 <div class="help-section">
                     <h3>积分排行榜</h3>
                     <p>分组后自动显示积分榜，点击"+1"、"+5"、"-1"为小组加分或扣分。排行榜自动按分数排序，前三名显示金银铜牌图标。</p>
+                    <div class="help-tip">积分绑定小组稳定 ID（成员快照），随机重分组后旧积分不会错挂到新成员身上。</div>
+                </div>
+                <div class="help-section">
+                    <h3>固定小组与角色</h3>
+                    <p>• <strong>存为固定组</strong>：随机分组后点小组卡片「💾 存为固定组」，命名保存，学期内反复载入。</p>
+                    <p>• <strong>载入固定组</strong>：点顶部固定小组标签载入单组，或「载入全部固定组」。复用固定组 ID，积分跨课次保留。</p>
+                    <p>• <strong>角色抽签</strong>：点「🎭 角色抽签」随机分配前台接待/客人/观察员/导游/游客/记录员，适配服务实训。</p>
                 </div>
             `,
             'rollcall': `
@@ -1809,9 +2216,71 @@ D. 选项D
                     <p>切换到"正计时"后自动累加计时，适合统计学生完成作业的总时间。</p>
                 </div>
                 <div class="help-section">
+                    <h3>课堂流程（多段计时）</h3>
+                    <p>切换到"课堂流程"，选择课型预设（标准课/实训课/讲解训练），每个环节独立倒计时，结束自动进入下一环节。</p>
+                    <p>• 可增删环节、改名称与时长；「⏭ 下一环节」手动跳过。</p>
+                    <div class="help-tip">计时结束有提示音 + 全屏红色闪烁，嘈杂教室也能注意到。最后10秒红色、30秒橙色预警。</div>
+                </div>
+                <div class="help-section">
                     <h3>操作说明</h3>
                     <p>• ▶ 开始 — 启动计时（再按变为⏸暂停）</p>
                     <p>• ⟳ 重置 — 归零重新计时</p>
+                </div>
+            `,
+            'ledger': `
+                <div class="help-section">
+                    <h3>📒 评价台账</h3>
+                    <p>把每次点名、答题、实训表现按学生累计，形成过程性评价档案，对接职高学业评价。</p>
+                </div>
+                <div class="help-section">
+                    <h3>记分方式</h3>
+                    <table class="help-table">
+                        <tr><th>方式</th><th>入口</th><th>说明</th></tr>
+                        <tr><td>快速记分</td><td>点名结果 / 全屏答题下方</td><td>答对+1、精彩+2、待改进-1</td></tr>
+                        <tr><td>量规评价</td><td>台账表格「量规」按钮</td><td>导游讲解 / 服务实训两套，各4维度1~5分</td></tr>
+                    </table>
+                </div>
+                <div class="help-section">
+                    <h3>课次与导出</h3>
+                    <p>• 顶部设置当前课次（如"3月5日 第2节"），记录自动归入该课次。</p>
+                    <p>• 「全部课次/仅当前课次」筛选查看。</p>
+                    <p>• 「导出成绩册 CSV」生成含总分与各维度平均分的表格，Excel 直接打开（含中文 BOM）。</p>
+                    <div class="help-tip">量规维度：导游讲解=内容准确/语言表达/仪态仪表/应变能力；服务实训=服务规范/服务态度/技能操作/应变能力。</div>
+                </div>
+            `,
+            'live': `
+                <div class="help-section">
+                    <h3>📡 全员作答</h3>
+                    <p>纯网页版无法跨设备通信。在教室电脑运行本地服务后，学生手机连同一 WiFi 即可全员作答，教师端实时看到正确率与选项分布。</p>
+                </div>
+                <div class="help-section">
+                    <h3>启用步骤</h3>
+                    <div class="help-code">1. 下载课堂工具文件夹（含 server.py）
+2. 在文件夹里运行：python3 server.py
+3. 教师浏览器打开 http://127.0.0.1:8788
+4. 把学生端地址（http://本机IP:8788/student.html）告诉学生</div>
+                    <div class="help-tip">检测到本地服务后，本页自动切换为「作答控制台」。在"题目互动"打开题目后点「发布当前题目」，学生端即收到。</div>
+                </div>
+                <div class="help-section">
+                    <h3>说明</h3>
+                    <p>• 客观题自动判分，主观题按参与计；作答数据存内存，服务重启即清空。</p>
+                    <p>• 仅限教室局域网使用，勿暴露公网。GitHub Pages 在线版显示启用指引。</p>
+                </div>
+            `,
+            'data': `
+                <div class="help-section">
+                    <h3>💾 数据备份与迁移</h3>
+                    <p>所有数据存于浏览器本地存储。换电脑、换浏览器或清理缓存前务必备份。</p>
+                </div>
+                <div class="help-section">
+                    <h3>操作</h3>
+                    <table class="help-table">
+                        <tr><th>操作</th><th>说明</th></tr>
+                        <tr><td>⬇ 导出数据</td><td>右上角按钮，下载整包 JSON（班级/题库/积分/台账/课次）</td></tr>
+                        <tr><td>⬆ 导入数据</td><td>右上角按钮，选择 JSON 文件恢复（覆盖当前数据，建议先备份）</td></tr>
+                        <tr><td>📽 投影模式</td><td>切换浅色高对比主题，明亮教室投影更清晰，点名大字显示</td></tr>
+                    </table>
+                    <div class="help-tip">旧版（v6）数据首次打开会自动迁移；因旧积分按组序号存储易错位，迁移时积分与分组清零，名单与题库保留。</div>
                 </div>
             `,
             'shortcuts': `
@@ -1848,7 +2317,10 @@ D. 选项D
                     <button class="help-nav-btn" onclick="showHelpSection('groups', this)">👥 分组</button>
                     <button class="help-nav-btn" onclick="showHelpSection('rollcall', this)">🎲 点名</button>
                     <button class="help-nav-btn" onclick="showHelpSection('questions', this)">📝 题目</button>
+                    <button class="help-nav-btn" onclick="showHelpSection('live', this)">📡 作答</button>
+                    <button class="help-nav-btn" onclick="showHelpSection('ledger', this)">📒 台账</button>
                     <button class="help-nav-btn" onclick="showHelpSection('timer', this)">⏱️ 计时</button>
+                    <button class="help-nav-btn" onclick="showHelpSection('data', this)">💾 数据</button>
                     <button class="help-nav-btn" onclick="showHelpSection('shortcuts', this)">⌨️ 快捷</button>
                 </div>
             `;
@@ -1890,13 +2362,345 @@ D. 选项D
         function renderAll() {
             renderStudentList();
             renderGroups();
+            renderFixedGroupBar();
             renderLeaderboard();
             renderSubjectBar();
             renderTagFilter();
             updateSubjectSelects();
             renderQuestionList();
             updateRollCallHistory();
+            renderLedger();
+            renderRecords();
+            const si = document.getElementById('sessionLabelInput');
+            if (si) si.value = appData.sessionLabel || '';
             resetTimer();
+        }
+
+        /* ===== 数据导出 / 导入（整包 JSON，跨电脑迁移）===== */
+        function exportData() {
+            const payload = {
+                app: '嘉游助手', version: 7, exportedAt: new Date().toISOString(),
+                classes: appData.classes, currentClassId: appData.currentClassId,
+                subjects: appData.subjects, questions: appData.questions,
+                groupScores: appData.groupScores, records: appData.records, sessionLabel: appData.sessionLabel
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            const d = new Date();
+            a.href = URL.createObjectURL(blob);
+            a.download = `嘉游助手备份-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('数据已导出，可在其它电脑导入恢复', 'success');
+        }
+
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const data = JSON.parse(reader.result);
+                    if (!data.classes || !Array.isArray(data.classes)) throw new Error('格式不符');
+                    showConfirm('导入数据', '导入将覆盖当前浏览器中的全部班级、题库与评价记录。建议先导出备份。确定继续？', () => {
+                        appData.classes = data.classes || [];
+                        appData.currentClassId = data.currentClassId || (appData.classes[0] && appData.classes[0].id);
+                        appData.subjects = data.subjects || appData.subjects;
+                        appData.questions = data.questions || [];
+                        appData.groupScores = data.groupScores || {};
+                        appData.records = data.records || [];
+                        appData.sessionLabel = data.sessionLabel || defaultSessionLabel();
+                        appData.classes.forEach(c => {
+                            if (!c.fixedGroups) c.fixedGroups = [];
+                            c.groups = (c.groups || []).map(g => Array.isArray(g) ? { id: generateId(), name: '', members: g, roles: {} } : g);
+                        });
+                        saveData();
+                        renderClassTabs();
+                        renderAll();
+                        showToast('数据导入成功', 'success');
+                    });
+                } catch (e) { showToast('导入失败：文件格式不正确', 'error'); }
+                input.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        /* ===== 课次管理 ===== */
+        function newSession() {
+            const label = prompt('新课次名称：', defaultSessionLabel());
+            if (!label) return;
+            appData.sessionLabel = label.trim();
+            document.getElementById('sessionLabelInput').value = appData.sessionLabel;
+            saveData();
+            renderLedger();
+            showToast(`已切换到课次「${appData.sessionLabel}」`, 'success');
+        }
+
+        /* ===== 个人评价台账 ===== */
+        function recordQuick(student, delta, note) {
+            if (!student) return;
+            appData.records.push({
+                id: generateId(), classId: appData.currentClassId, student,
+                ts: Date.now(), kind: 'quick', delta, note: note || '', session: appData.sessionLabel
+            });
+            saveData();
+            renderLedger();
+            renderRecords();
+            showToast(`${student} ${delta >= 0 ? '+' : ''}${delta} 分`, delta >= 0 ? 'success' : 'info');
+        }
+
+        let rubricStudent = null, rubricType = '导游讲解', rubricScores = {};
+        function openRubric(student) {
+            rubricStudent = student;
+            rubricType = '导游讲解';
+            rubricScores = {};
+            document.getElementById('rubricTitle').textContent = `量规评价 · ${student}`;
+            document.getElementById('rubricNote').value = '';
+            document.querySelectorAll('.rubric-type-btn').forEach(b => b.classList.toggle('active', b.dataset.rubric === rubricType));
+            renderRubricDims();
+            document.getElementById('rubricModal').classList.add('active');
+        }
+        function setRubricType(type) {
+            rubricType = type;
+            rubricScores = {};
+            document.querySelectorAll('.rubric-type-btn').forEach(b => b.classList.toggle('active', b.dataset.rubric === type));
+            renderRubricDims();
+        }
+        function renderRubricDims() {
+            const dims = RUBRICS[rubricType];
+            document.getElementById('rubricDims').innerHTML = dims.map(d => `
+                <div class="rubric-dim">
+                    <span class="rubric-dim-name">${d}</span>
+                    <div class="rubric-scale">
+                        ${[1,2,3,4,5].map(n => `<button class="rubric-score-btn ${rubricScores[d]===n?'active':''}" onclick="setRubricScore('${d}',${n})">${n}</button>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        function setRubricScore(dim, n) { rubricScores[dim] = n; renderRubricDims(); }
+        function closeRubric() { document.getElementById('rubricModal').classList.remove('active'); }
+        function submitRubric() {
+            const dims = RUBRICS[rubricType];
+            if (dims.some(d => !rubricScores[d])) { showToast('请为每个维度打分', 'error'); return; }
+            const total = dims.reduce((s, d) => s + rubricScores[d], 0);
+            appData.records.push({
+                id: generateId(), classId: appData.currentClassId, student: rubricStudent,
+                ts: Date.now(), kind: 'rubric', rubricType, dims: { ...rubricScores }, delta: total,
+                note: document.getElementById('rubricNote').value.trim(), session: appData.sessionLabel
+            });
+            saveData();
+            closeRubric();
+            renderLedger();
+            renderRecords();
+            showToast(`已记录 ${rubricStudent} 的${rubricType}评价（${total}分）`, 'success');
+        }
+
+        function classRecords(filter) {
+            let recs = appData.records.filter(r => r.classId === appData.currentClassId);
+            if (filter === 'current') recs = recs.filter(r => r.session === appData.sessionLabel);
+            return recs;
+        }
+
+        function renderLedger() {
+            const table = document.getElementById('ledgerTable');
+            const currentClass = getCurrentClass();
+            if (!currentClass || currentClass.students.length === 0) {
+                table.innerHTML = '<tr><td class="empty">暂无学生，请先导入名单</td></tr>';
+                return;
+            }
+            const filter = document.getElementById('ledgerFilter').value;
+            const recs = classRecords(filter);
+            const dimNames = [...new Set(Object.values(RUBRICS).flat())];
+            const rows = currentClass.students.map(name => {
+                const sr = recs.filter(r => r.student === name);
+                const total = sr.reduce((s, r) => s + (r.delta || 0), 0);
+                const dimAvg = {};
+                dimNames.forEach(d => {
+                    const vals = sr.filter(r => r.dims && r.dims[d]).map(r => r.dims[d]);
+                    dimAvg[d] = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length) : null;
+                });
+                return { name, total, count: sr.length, dimAvg };
+            }).sort((a,b) => b.total - a.total);
+            table.innerHTML = `
+                <thead><tr><th>姓名</th><th>总分</th><th>次数</th>${dimNames.map(d=>`<th>${d}</th>`).join('')}<th>操作</th></tr></thead>
+                <tbody>${rows.map(r => `
+                    <tr>
+                        <td>${escapeHtml(r.name)}</td>
+                        <td class="num"><b>${r.total}</b></td>
+                        <td class="num">${r.count}</td>
+                        ${dimNames.map(d=>`<td class="num">${r.dimAvg[d]===null?'—':r.dimAvg[d].toFixed(1)}</td>`).join('')}
+                        <td><button class="btn btn-ghost btn-sm" onclick="openRubric('${escapeHtml(r.name)}')">量规</button></td>
+                    </tr>`).join('')}
+                </tbody>`;
+        }
+
+        function renderRecords() {
+            const list = document.getElementById('recordList');
+            const recs = classRecords('all').slice(-30).reverse();
+            if (recs.length === 0) { list.innerHTML = '<div class="empty">暂无评价记录</div>'; return; }
+            list.innerHTML = recs.map(r => {
+                const tag = r.kind === 'rubric' ? `${r.rubricType}量规` : '快速记分';
+                const sign = r.delta >= 0 ? '+' : '';
+                return `<div class="record-item">
+                    <span class="record-student">${escapeHtml(r.student)}</span>
+                    <span class="record-tag">${tag}</span>
+                    <span class="record-delta ${r.delta>=0?'pos':'neg'}">${sign}${r.delta}</span>
+                    <span class="record-note">${escapeHtml(r.note || '')}</span>
+                    <span class="record-session">${escapeHtml(r.session || '')}</span>
+                    <button class="btn-icon" onclick="deleteRecord('${r.id}')">✕</button>
+                </div>`;
+            }).join('');
+        }
+
+        function deleteRecord(id) {
+            appData.records = appData.records.filter(r => r.id !== id);
+            saveData();
+            renderLedger();
+            renderRecords();
+        }
+
+        function exportGradeCSV() {
+            const currentClass = getCurrentClass();
+            if (!currentClass || currentClass.students.length === 0) { showToast('暂无学生', 'error'); return; }
+            const recs = classRecords('all');
+            const dimNames = [...new Set(Object.values(RUBRICS).flat())];
+            const header = ['姓名', '总分', '记录次数', ...dimNames.map(d => d + '平均')];
+            const lines = [header.join(',')];
+            currentClass.students.forEach(name => {
+                const sr = recs.filter(r => r.student === name);
+                const total = sr.reduce((s, r) => s + (r.delta || 0), 0);
+                const dimCols = dimNames.map(d => {
+                    const vals = sr.filter(r => r.dims && r.dims[d]).map(r => r.dims[d]);
+                    return vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2) : '';
+                });
+                lines.push([name, total, sr.length, ...dimCols].join(','));
+            });
+            const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `成绩册-${currentClass.name}-${appData.sessionLabel || '全部'}.csv`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showToast('成绩册已导出（Excel 可直接打开）', 'success');
+        }
+
+        /* ===== 点名 / 答题后一键记分 ===== */
+        function quickScoreBar(student) {
+            return `<div class="quick-score-bar">
+                <span class="quick-score-label">为 ${escapeHtml(student)} 记分：</span>
+                <button class="btn btn-sm btn-success" onclick="recordQuick('${escapeHtml(student)}',1,'答对')">✓ 答对 +1</button>
+                <button class="btn btn-sm btn-secondary" onclick="recordQuick('${escapeHtml(student)}',2,'精彩')">★ 精彩 +2</button>
+                <button class="btn btn-sm btn-ghost" onclick="recordQuick('${escapeHtml(student)}',-1,'待改进')">待改进 -1</button>
+                <button class="btn btn-sm btn-fullscreen" onclick="openRubric('${escapeHtml(student)}')">量规评价</button>
+            </div>`;
+        }
+
+        /* ===== 投影模式（浅色高对比，适合明亮教室投影）===== */
+        function toggleProjection() {
+            const on = document.body.classList.toggle('projection');
+            try { localStorage.setItem('classroom_projection', on ? '1' : '0'); } catch (e) {}
+            document.getElementById('projectionBtn').classList.toggle('active', on);
+            showToast(on ? '已开启投影模式（浅色高对比）' : '已关闭投影模式', 'info');
+        }
+
+        /* ===== 计时增强：提示音 + 全屏闪烁 + 课堂流程多段 ===== */
+        let audioCtx = null;
+        function playBeep(times) {
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                let t = audioCtx.currentTime;
+                for (let i = 0; i < (times || 3); i++) {
+                    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                    osc.type = 'sine'; osc.frequency.value = 880;
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(t); osc.stop(t + 0.28);
+                    t += 0.35;
+                }
+            } catch (e) {}
+        }
+        function flashScreen() {
+            const f = document.getElementById('timerFlash');
+            f.classList.add('on');
+            setTimeout(() => f.classList.remove('on'), 1600);
+        }
+
+        const FLOW_PRESETS = {
+            '标准课': [{ label: '导入', seconds: 300 }, { label: '讲解', seconds: 900 }, { label: '实训', seconds: 1200 }, { label: '总结', seconds: 300 }],
+            '实训课': [{ label: '任务发布', seconds: 180 }, { label: '分组实训', seconds: 1500 }, { label: '展示评价', seconds: 900 }, { label: '总结', seconds: 180 }],
+            '讲解训练': [{ label: '准备', seconds: 120 }, { label: '讲解', seconds: 180 }, { label: '提问', seconds: 60 }]
+        };
+        let flowSegments = [], flowIndex = 0;
+
+        function loadFlowPreset(name) {
+            flowSegments = FLOW_PRESETS[name].map(s => ({ ...s }));
+            flowIndex = 0;
+            renderFlowEditor();
+            if (appData.timerMode === 'flow') { timerSeconds = flowSegments[0].seconds; updateTimerDisplay(); }
+            showToast(`已载入「${name}」流程`, 'success');
+        }
+        function renderFlowEditor() {
+            const box = document.getElementById('flowEditor');
+            if (!box) return;
+            if (flowSegments.length === 0) { box.innerHTML = '<span class="hint">选择上方课型预设，或自定义环节。</span>'; return; }
+            box.innerHTML = flowSegments.map((s, i) => `
+                <div class="flow-seg ${i === flowIndex && appData.timerMode==='flow' ? 'current' : ''}">
+                    <input type="text" value="${escapeHtml(s.label)}" onchange="flowSegments[${i}].label=this.value" style="width:90px;">
+                    <input type="number" value="${Math.round(s.seconds/60)}" min="1" onchange="flowSegments[${i}].seconds=Math.max(1,parseInt(this.value)||1)*60" style="width:64px;"> 分
+                    <button class="btn-icon" onclick="flowSegments.splice(${i},1);renderFlowEditor()">✕</button>
+                </div>`).join('') + '<button class="btn btn-ghost btn-sm" onclick="flowSegments.push({label:\'环节\',seconds:300});renderFlowEditor()">＋ 添加环节</button>';
+        }
+
+        /* ===== 全员作答（本地服务检测 + 控制台）===== */
+        let liveAvailable = false, livePollTimer = null, liveSessionId = null;
+        function detectLive() {
+            fetch('/api/ping', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(info => {
+                if (info && info.ok) {
+                    liveAvailable = true;
+                    document.getElementById('liveSetup').style.display = 'none';
+                    document.getElementById('liveConsole').style.display = 'block';
+                    document.getElementById('liveUrl').textContent = info.studentUrl || (location.origin + '/student.html');
+                    if (!livePollTimer) livePollTimer = setInterval(livePoll, 2000);
+                    livePoll();
+                }
+            }).catch(() => {});
+        }
+        function livePushCurrent() {
+            const q = appData.quizQuestions[appData.currentQuizIndex] || appData.questions[0];
+            if (!q) { showToast('请先在题目互动中打开一道题', 'error'); return; }
+            fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) })
+                .then(r => r.json()).then(d => {
+                    if (d.ok) { liveSessionId = d.sessionId; showToast('题目已发布，等待学生作答', 'success'); livePoll(); }
+                    else showToast('发布失败', 'error');
+                }).catch(() => showToast('无法连接本地服务', 'error'));
+        }
+        function liveCloseSession() {
+            fetch('/api/close', { method: 'POST' }).then(() => { showToast('本题已结束', 'info'); livePoll(); }).catch(() => {});
+        }
+        function livePoll() {
+            if (!liveAvailable) return;
+            fetch('/api/stats', { cache: 'no-store' }).then(r => r.json()).then(d => {
+                if (!d.ok) return;
+                const qEl = document.getElementById('liveQuestion');
+                const statsEl = document.getElementById('liveStats');
+                const ansEl = document.getElementById('liveAnswers');
+                if (!d.session) { qEl.innerHTML = '<span class="hint">尚未发布题目。在「题目互动」打开题目后点「发布当前题目」。</span>'; statsEl.innerHTML = ''; ansEl.innerHTML = ''; return; }
+                const q = d.session.question;
+                qEl.innerHTML = `<div class="live-q-text">${escapeHtml(q.content)}</div>` + (q.options ? '<div class="live-q-opts">' + q.options.map((o,i)=>`<span>${'ABCDEF'[i]}. ${escapeHtml(o)}</span>`).join('') + '</div>' : '');
+                const total = d.answers.length;
+                const correct = d.answers.filter(a => a.correct).length;
+                const rate = total ? Math.round(correct / total * 100) : 0;
+                statsEl.innerHTML = `
+                    <div class="live-stat"><b>${total}</b><span>已作答</span></div>
+                    <div class="live-stat"><b>${rate}%</b><span>正确率</span></div>
+                    <div class="live-stat"><b>${d.session.open ? '进行中' : '已结束'}</b><span>状态</span></div>`;
+                const dist = {};
+                d.answers.forEach(a => { dist[a.answer] = (dist[a.answer] || 0) + 1; });
+                ansEl.innerHTML = '<div class="live-dist">' + Object.entries(dist).map(([k,v]) => `<span class="live-dist-item">${escapeHtml(k)}：${v}人</span>`).join('') + '</div>'
+                    + '<div class="live-answer-list">' + d.answers.map(a => `<span class="live-answer ${a.correct?'ok':'no'}">${escapeHtml(a.name)} · ${escapeHtml(a.answer)}</span>`).join('') + '</div>';
+            }).catch(() => {});
         }
 
         /* Init */
@@ -1911,6 +2715,22 @@ D. 选项D
                 if (isLastQuestion && answerShown) closeFullscreen();
             }
         });
+        // 投影模式记忆
+        try {
+            if (localStorage.getItem('classroom_projection') === '1') {
+                document.body.classList.add('projection');
+                document.getElementById('projectionBtn').classList.add('active');
+            }
+        } catch (e) {}
+        // 课次输入即时保存
+        document.getElementById('sessionLabelInput').addEventListener('change', (e) => {
+            appData.sessionLabel = e.target.value.trim() || defaultSessionLabel();
+            e.target.value = appData.sessionLabel;
+            saveData();
+            renderLedger();
+        });
+        // 全员作答：检测本地服务
+        detectLive();
     </script>
 
 <script>
