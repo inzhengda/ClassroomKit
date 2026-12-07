@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>报价填表 · 拍照生成 Excel</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --line:#e3e6ea; --txt:#1f2329; --sub:#6b7280;
+    --blue:#2563eb; --blue-bg:#eff4ff; --amber:#b45309; --amber-bg:#fff7e6;
+    --red:#dc2626; --green:#16a34a; --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .topbar h1{font-size:18px;font-weight:700}
+  .topbar .sub{font-size:13px;color:var(--sub)}
+  .tabs{display:flex;gap:6px;margin-left:auto}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
+  .tab.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  main{max-width:1180px;margin:16px auto 60px;padding:0 16px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card h2{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;flex:none}
+  .hint{font-size:13px;color:var(--sub)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .btn.primary:hover{background:#1d4fd7;color:#fff}
+  .btn.small{padding:4px 10px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.danger:hover{border-color:var(--red);color:var(--red)}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  /* 上传区 */
+  .dropzone{border:1.5px dashed #c3cad4;border-radius:var(--radius);padding:26px 16px;text-align:center;cursor:pointer;transition:.15s;background:#fafbfc}
+  .dropzone:hover,.dropzone.drag{border-color:var(--blue);background:var(--blue-bg)}
+  .dropzone .big{font-size:15px;font-weight:600}
+  .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .thumb{position:relative;width:110px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .thumb .imgbox{height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in}
+  .thumb img{max-width:100%;max-height:100%;transition:transform .2s}
+  .thumb .ops{display:flex;border-top:1px solid var(--line)}
+  .thumb .ops button{flex:1;border:none;background:#fff;font-size:12px;padding:5px 0;cursor:pointer;color:var(--sub)}
+  .thumb .ops button:hover{color:var(--blue)}
+  /* 表格 */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+  th{background:#f3f5f8;font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+  td{border-bottom:1px solid #eef0f3;padding:2px 4px;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  td input{width:100%;border:1px solid transparent;border-radius:6px;padding:6px 6px;font-size:14px;background:transparent;color:var(--txt)}
+  td input:hover{border-color:var(--line)}
+  td input:focus{outline:none;border-color:var(--blue);background:#fff}
+  td input.num{text-align:right;font-variant-numeric:tabular-nums}
+  td input.warn{background:var(--amber-bg);border-color:#f0c48a}
+  td.status{min-width:120px;font-size:12.5px;color:var(--amber);padding:4px 8px;white-space:normal}
+  td.status.ok{color:var(--green)}
+  td.diff{font-size:13px;text-align:right;padding-right:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .up{color:var(--red)} .down{color:var(--green)}
+  td.del{text-align:center;width:36px}
+  td.del button{border:none;background:none;color:#b0b6bf;cursor:pointer;font-size:15px}
+  td.del button:hover{color:var(--red)}
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar .filename{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+  .toolbar input[type=text]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;width:280px}
+  .summary{font-size:13px;color:var(--sub);margin-left:auto}
+  .summary b.warn{color:var(--amber)}
+  /* 台账 */
+  details.ledger summary{cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+  details.ledger summary::before{content:"▸";transition:.15s;color:var(--sub)}
+  details.ledger[open] summary::before{transform:rotate(90deg)}
+  /* 弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:60px 16px}
+  .mask.show{display:flex}
+  .modal{background:#fff;border-radius:12px;max-width:640px;width:100%;padding:20px;max-height:80vh;overflow-y:auto}
+  .modal h3{font-size:17px;margin-bottom:12px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit}
+  .field textarea{min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue)}
+  .modal .row-actions{justify-content:flex-end}
+  .note{background:var(--blue-bg);border:1px solid #d6e2ff;border-radius:8px;padding:10px 12px;font-size:13px;color:#3b5bdb;margin-bottom:12px}
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:#1f2329;color:#fff;border-radius:8px;padding:10px 18px;font-size:14px;z-index:200;display:none;max-width:80vw}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .empty{padding:30px;text-align:center;color:var(--sub);font-size:14px}
+  /* 图片放大查看 */
+  .lb-wrap{position:fixed;inset:0;background:rgba(10,12,16,.86);z-index:120;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+  .lb-wrap.show{display:flex}
+  .lb-wrap img{max-width:92vw;max-height:80vh;object-fit:contain;background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+  .lb-ops{display:flex;gap:10px;align-items:center}
+  .lb-ops .btn{background:#fff}
+  .lb-name{color:#cbd5e1;font-size:13px;max-width:80vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-width:720px){ .toolbar input[type=text]{width:100%} .topbar{padding:10px 12px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>报价填表</h1>
+  <span class="sub">手写报价照片 → 校对 → 导出 Excel</span>
+  <div class="tabs">
+    <button class="tab active" id="tab-material" onclick="switchMode('material')"><span>材料报价</span></button>
+    <button class="tab" id="tab-product" onclick="switchMode('product')"><span>产品报价</span></button>
+  </div>
+  <button class="btn small" onclick="openSettings()"><span>⚙ 识别 API 设置</span></button>
+</header>
+
+<main>
+  <!-- ===== 第一步：照片 ===== -->
+  <section class="card">
+    <h2><span class="stepnum">1</span><span>放入报价照片</span><span class="hint">支持点击选择、拖拽、直接 Ctrl/⌘+V 粘贴截图；点小图可放大查阅，横拍可旋转</span></h2>
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+      <div class="big">点击选择 / 拖入照片 / 粘贴截图</div>
+      <div class="hint">爸爸发来的手写报价单照片，一张或多张都可以</div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="row-actions">
+      <button class="btn primary" id="btnRecognize" onclick="recognize()"><span>开始自动识别</span></button>
+      <button class="btn" onclick="openPaste()"><span>粘贴识别文本</span></button>
+      <button class="btn" onclick="manualStart()"><span>手动填写</span></button>
+      <button class="btn" onclick="loadDemo()"><span>载入演示数据</span></button>
+      <span class="hint" id="apiHint"></span>
+    </div>
+  </section>
+
+  <!-- ===== 第二步：校对与导出 ===== -->
+  <section class="card">
+    <h2><span class="stepnum">2</span><span>校对数据，导出 Excel</span><span class="hint">所有格子都可以直接改；黄色格 = 需要注意</span></h2>
+    <div class="toolbar">
+      <div class="filename"><span>文件名</span><input type="text" id="filename"></div>
+      <button class="btn small" onclick="addRow()"><span>＋ 加一行</span></button>
+      <span class="summary" id="summary"></span>
+      <button class="btn primary" id="btnExport" onclick="exportExcel()"><span>导出 Excel</span></button>
+    </div>
+    <div class="tablewrap" id="tablewrap"><div class="empty">还没有数据。先在上面放照片识别，或点「手动填写」。</div></div>
+  </section>
+
+  <!-- ===== 材料台账 ===== -->
+  <section class="card" id="ledgerCard">
+    <details class="ledger" id="ledgerDetails">
+      <summary><span>材料台账（固定档案：序号 → 材料 / 牌号 / 厂家）</span><span class="hint">识别时按序号自动带出档案；价格列为上次报价，用于对比涨跌。导出成功后自动更新。</span></summary>
+      <div style="margin-top:12px" class="tablewrap" id="ledgerWrap"></div>
+      <div class="row-actions">
+        <button class="btn small" onclick="addLedgerRow()"><span>＋ 加材料</span></button>
+        <button class="btn small" onclick="saveLedger(true)"><span>保存台账</span></button>
+        <button class="btn small danger" onclick="resetLedger()"><span>恢复默认 14 项</span></button>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- ===== 设置弹窗 ===== -->
+<div class="mask" id="settingsMask">
+  <div class="modal">
+    <h3>识别 API 设置</h3>
+    <div class="note">照片会发送给你选择的模型服务商做识别；API Key 只保存在本机浏览器（localStorage），不经过任何第三方服务器。推荐智谱 GLM-4.6V-Flash（免费）：在 open.bigmodel.cn 注册后创建 API Key。若报 1309（Coding Plan 到期）：是账号过期套餐挡住了免费通道，充值小额开通按量计费或改用 FlashX/其他服务商即可。<br>注意：智谱等接口不允许浏览器直连（CORS）。直连失败时本工具会自动改走本地代理——在项目目录运行 <b>python3 server.py</b> 即可（仅监听本机 127.0.0.1:8787）。</div>
+    <div class="field"><label>服务商预设</label>
+      <select id="cfgPreset" onchange="applyPreset()">
+        <option value="glm-flash">智谱 GLM-4.6V-Flash（免费，推荐）</option>
+        <option value="glm-flashx">智谱 GLM-4.6V-FlashX（按量·每次约几厘，充值后用）</option>
+        <option value="glm-plus">智谱 GLM-4V-Plus（精度更高，付费）</option>
+        <option value="deepseek">DeepSeek · deepseek-flash（图像理解，按量）</option>
+        <option value="doubao">豆包 · 火山方舟（模型填接入点 ID 或模型名）</option>
+        <option value="kimi">Kimi · Moonshot</option>
+        <option value="custom">自定义（OpenAI 兼容接口）</option>
+      </select>
+    </div>
+    <div class="field"><label>接口地址（Base URL，不含 /chat/completions）</label><input type="text" id="cfgBase"></div>
+    <div class="field"><label>模型名</label><input type="text" id="cfgModel"></div>
+    <div class="field"><label>API Key</label><input type="password" id="cfgKey" placeholder="只存本机浏览器"></div>
+    <div class="row-actions">
+      <button class="btn" onclick="closeMask('settingsMask')"><span>取消</span></button>
+      <button class="btn primary" onclick="saveSettings()"><span>保存</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 粘贴识别结果弹窗 ===== -->
+<div class="mask" id="pasteMask">
+  <div class="modal">
+    <h3>粘贴识别文本</h3>
+    <div class="note" id="pasteHint"></div>
+    <div class="field"><textarea id="pasteText" placeholder="把识别结果粘贴到这里"></textarea></div>
+    <div class="row-actions">
+      <button class="btn" onclick="closeMask('pasteMask')"><span>取消</span></button>
+      <button class="btn primary" onclick="parsePaste()"><span>解析并填入</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ===== 图片放大查看 ===== -->
+<div class="lb-wrap" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <img id="lbImg" alt="报价照片放大查看">
+  <div class="lb-ops">
+    <span class="lb-name" id="lbName"></span>
+    <button class="btn small" onclick="rotateLightbox()"><span>旋转 90°</span></button>
+    <button class="btn small" onclick="closeLightbox()"><span>关闭 (Esc)</span></button>
+  </div>
+</div>
+
+<script src="https://fastly.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';document.head.appendChild(s);"></script>
+<script>
+/* ============================================================
+ * 报价填表系统 · 2026-12-02
+ * 手写报价照片 → 视觉模型识别 → 人工校对 → 按原模板导出 Excel
+ * 三条输入通道：API 识别 / 粘贴文本 / 手动填写
+ * ============================================================ */
+
+/* ==CORE-START== （纯逻辑，无 DOM 依赖，可被 node 测试提取） */
+
+// 两个 Excel 原模板（base64 内嵌，导出时原样保留格式）
+const TPL_MATERIAL_B64 = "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";
+const TPL_PRODUCT_B64  = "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";
+
+// 默认材料台账（来自 材料报价单-国建26xxxx_模板.xlsx）
+const DEFAULT_LEDGER = [
+  {seq:1,  name:"尼龙",           grade:"PA6 泰国宇部（1013B）",                    factory:"国建", price:23000},
+  {seq:2,  name:"环保聚氯乙烯",   grade:"型号08",                                   factory:"国建", price:12000},
+  {seq:3,  name:"低压",           grade:"HDPE抚顺石化（2911）",                     factory:"国建", price:10500},
+  {seq:4,  name:"ABS",            grade:"ABS宁波台化(AG15E1)",                      factory:"国建", price:12600},
+  {seq:5,  name:"ABS",            grade:"ABS二料 无牌号",                           factory:"国建", price:8000},
+  {seq:6,  name:"ABS",            grade:"ABS台湾奇美 (PA-757)",                     factory:"国建", price:13200},
+  {seq:7,  name:"ABS",            grade:"ABS日本东丽（700-314）",                   factory:"国建", price:13000},
+  {seq:8,  name:"热塑性弹性体",   grade:"TPV美特（8165AN）",                        factory:"国建", price:23000},
+  {seq:9,  name:"热塑性弹性体",   grade:"TPE 汪洋高分子 (WY3185)",                  factory:"国建", price:23000},
+  {seq:10, name:"增强尼龙",       grade:"PA66日本旭化成（1402G）",                  factory:"国建", price:26000},
+  {seq:11, name:"聚丙",           grade:"PP 燕山石化（K7726）",                     factory:"国建", price:10500},
+  {seq:12, name:"聚丙烯+弹性体",  grade:"PP上海赛科(K7926)+汪洋高分子(WY3252)",     factory:"国建", price:11500},
+  {seq:13, name:"聚甲醛",         grade:"POM泰国三菱（F20-03）",                    factory:"国建", price:15000},
+  {seq:14, name:"热塑性弹性体",   grade:"TPE（WY8165GIC 汪洋高分子）",              factory:"国建", price:24900}
+];
+
+// 产品报价字段定义（与模板列一一对应）
+const PRODUCT_FIELDS = [
+  {k:"code",         label:"品号",              num:true},
+  {k:"name",         label:"品名",              num:false},
+  {k:"weight",       label:"单重g",             num:true},
+  {k:"material",     label:"材料",              num:false},
+  {k:"cavities",     label:"模具出数",          num:false},
+  {k:"machine",      label:"塑料机克数（克）",  num:true},
+  {k:"minuteFee",    label:"每分钟出数费(元)",  num:true},
+  {k:"minuteOutput", label:"每分钟出数（只）",  num:true},
+  {k:"pieceFee",     label:"每只加工费（元）",  num:true}
+];
+
+function toNum(v){
+  if(v===null||v===undefined||v==="") return null;
+  const n = Number(String(v).replace(/[,，\s]/g,""));
+  return isFinite(n) ? n : null;
+}
+function round3(n){ return Math.round(n*1000)/1000; }
+
+// 从模型回复中提取 JSON（容忍 ```json 围栏与前后废话）
+function extractJSON(text){
+  if(!text) return null;
+  const tries = [];
+  tries.push(text.trim());
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  if(fence) tries.push(fence[1].trim());
+  const s = text.indexOf("{"), e = text.lastIndexOf("}");
+  if(s>=0 && e>s) tries.push(text.slice(s,e+1));
+  const s2 = text.indexOf("["), e2 = text.lastIndexOf("]");
+  if(s2>=0 && e2>s2) tries.push(text.slice(s2,e2+1));
+  for(const t of tries){
+    try{
+      const o = JSON.parse(t);
+      if(Array.isArray(o)) return {rows:o};
+      if(o && Array.isArray(o.rows)) return o;
+    }catch(_){}
+  }
+  return null;
+}
+
+// 材料：把识别出的 序号+价格 映射到台账，带出固定档案
+function mapMaterialRows(recRows, ledger){
+  const out = [];
+  recRows.forEach((r, i)=>{
+    let seq = toNum(r.seq);
+    let note = "";
+    if(seq===null){ seq = i+1; note = "序号未识别，按行序推定"; }
+    const item = ledger.find(x=>x.seq===seq);
+    const price = toNum(r.price);
+    out.push({
+      seq, price,
+      name:    item ? item.name    : (r.name||""),
+      grade:   item ? item.grade   : "",
+      factory: item ? item.factory : "国建",
+      lastPrice: item ? item.price : null,
+      note: item ? note : (note?note+"；":"")+"台账无此序号，请核对"
+    });
+  });
+  return out;
+}
+
+// 材料行校验
+function validateMaterialRow(row){
+  const msgs = [];
+  if(row.seq===null || row.seq===undefined || row.seq==="") msgs.push("缺序号");
+  if(row.price===null || row.price===undefined || row.price==="") msgs.push("缺价格");
+  else{
+    const p = toNum(row.price);
+    if(p===null) msgs.push("价格不是数字");
+    else{
+      if(p<3000 || p>60000) msgs.push("价格超出常见区间(3000~60000)");
+      if(row.lastPrice){
+        const dev = Math.abs(p-row.lastPrice)/row.lastPrice;
+        if(dev>0.3) msgs.push("与上次价差超30%，请确认");
+      }
+    }
+  }
+  if(row.note) msgs.push(row.note);
+  return msgs;
+}
+
+// 产品行归一化 + 校验
+function normalizeProductRow(r){
+  const row = {};
+  PRODUCT_FIELDS.forEach(f=>{ row[f.k] = (r[f.k]===undefined||r[f.k]===null) ? "" : r[f.k]; });
+  return row;
+}
+function validateProductRow(row){
+  const msgs = [];
+  const code = toNum(row.code);
+  if(code===null) msgs.push("缺品号");
+  else if(!/^\d{6}$/.test(String(code))) msgs.push("品号应为6位数字");
+  if(!row.name) msgs.push("缺品名");
+  const w = toNum(row.weight);
+  if(w===null) msgs.push("缺单重");
+  const mf = toNum(row.minuteFee), mo = toNum(row.minuteOutput), pf = toNum(row.pieceFee);
+  if(mf!==null && mo!==null && mo>0){
+    const expect = round3(mf/mo);
+    if(pf===null){ row.pieceFee = expect; msgs.push("加工费已按 分钟费÷分钟出数 补算"); }
+    else if(Math.abs(pf-expect)>0.011) msgs.push("加工费与 分钟费÷分钟出数 不符("+expect+")");
+  }
+  return msgs;
+}
+
+// 解析粘贴的文本（材料：每行 序号 [材料名] 价格；产品：JSON 或 9 列分隔文本）
+function parseMaterialText(text){
+  const j = extractJSON(text);
+  if(j) return j.rows.map(r=>({seq:r.seq, name:r.name||r.material||"", price:r.price}));
+  const rows = [];
+  text.split(/\r?\n/).forEach(line=>{
+    const m = line.match(/^\s*(\d{1,2})\s*[.、:：,，\s]\s*(.*?)\s*(\d{4,6})\s*$/);
+    if(m) rows.push({seq:Number(m[1]), name:m[2].trim(), price:Number(m[3])});
+  });
+  return rows;
+}
+function parseProductText(text){
+  const j = extractJSON(text);
+  if(j) return j.rows.map(normalizeProductRow);
+  const rows = [];
+  text.split(/\r?\n/).forEach(line=>{
+    if(!line.trim() || /品号/.test(line)) return;
+    const parts = line.split(/\t|,|，|\s+/).filter(x=>x!=="");
+    if(parts.length>=9){
+      const r = {};
+      PRODUCT_FIELDS.forEach((f,i)=>{ r[f.k]=parts[i]; });
+      rows.push(normalizeProductRow(r));
+    }
+  });
+  return rows;
+}
+
+// base64 → ExcelJS 可加载的数据（浏览器 / node 通用）
+function b64ToBytes(b64){
+  if(typeof Buffer!=="undefined" && typeof atob==="undefined") return Buffer.from(b64,"base64");
+  const bin = atob(b64); const u8 = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  return u8.buffer;
+}
+
+// 核心导出：读原模板 → 新建工作表复制表头/列宽/样式 → 写入数据行
+// （不用 spliceRows 删行：ExcelJS 对文件加载的行删除有缺陷，会残留旧数据）
+async function buildWorkbookBuffer(ExcelJS, mode, dataRows){
+  const b64 = mode==="material" ? TPL_MATERIAL_B64 : TPL_PRODUCT_B64;
+  const tplWb = new ExcelJS.Workbook();
+  await tplWb.xlsx.load(b64ToBytes(b64));
+  const src = tplWb.worksheets[0];
+  const nCols = mode==="material" ? 5 : 9;
+  const clone = o => JSON.parse(JSON.stringify(o||{}));
+
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet(src.name);
+  ws.properties = clone(src.properties);
+  if(src.pageSetup) ws.pageSetup = clone(src.pageSetup);
+  // 列宽与列样式
+  for(let i=1;i<=nCols;i++){
+    const sc = src.getColumn(i), dc = ws.getColumn(i);
+    if(sc.width) dc.width = sc.width;
+    if(sc.style && Object.keys(sc.style).length) dc.style = clone(sc.style);
+  }
+  // 表头行：值 + 样式 + 行高
+  const srcHead = src.getRow(1), head = ws.getRow(1);
+  for(let i=1;i<=nCols;i++){
+    head.getCell(i).value = srcHead.getCell(i).value;
+    head.getCell(i).style = clone(srcHead.getCell(i).style);
+  }
+  head.height = srcHead.height;
+  if(head.commit) head.commit();
+  // 以模板第 2 行为数据行样式原型
+  const proto = src.getRow(2);
+  const styles = [];
+  for(let i=1;i<=nCols;i++) styles[i] = clone(proto.getCell(i).style);
+  const h = proto.height || (mode==="material"?23.25:40);
+  dataRows.forEach(vals=>{
+    const r = ws.addRow(vals);
+    r.height = h;
+    for(let i=1;i<=nCols;i++) r.getCell(i).style = clone(styles[i]);
+    if(r.commit) r.commit();
+  });
+  return await wb.xlsx.writeBuffer();
+}
+
+// 表格行 → 导出值数组
+function materialExportValues(rows){
+  return rows.map(r=>[toNum(r.seq), r.name||"", r.grade||"", r.factory||"", toNum(r.price)]);
+}
+function productExportValues(rows){
+  return rows.map(r=>PRODUCT_FIELDS.map(f=>f.num ? toNum(r[f.k]) : (r[f.k]||"")));
+}
+
+/* ==CORE-END== */
+
+/* ====================== 以下为界面与状态 ====================== */
+
+const LS = {
+  cfg:"quoteApiCfg", ledger:"quoteLedger",
+  lastM:"quoteLast_material", lastP:"quoteLast_product"
+};
+const PRESETS = {
+  "glm-flash":{base:"https://open.bigmodel.cn/api/paas/v4", model:"glm-4.6v-flash"},
+  "glm-flashx":{base:"https://open.bigmodel.cn/api/paas/v4", model:"glm-4.6v-flashx"},
+  "glm-plus": {base:"https://open.bigmodel.cn/api/paas/v4", model:"glm-4v-plus"},
+  "deepseek": {base:"https://api.deepseek.com", model:"deepseek-flash"},
+  "doubao":   {base:"https://ark.cn-beijing.volces.com/api/v3", model:"doubao-seed-1-6-vision-250815"},
+  "kimi":     {base:"https://api.moonshot.cn/v1", model:"moonshot-v1-8k-vision-preview"},
+  "custom":   {base:"", model:""}
+};
+
+const state = {
+  mode:"material",
+  images:[],            // {id, dataUrl, rot, name}
+  rows:{material:[], product:[]},
+  ledger: loadLedger(),
+  cfg: loadCfg(),
+  busy:false
+};
+let imgSeq = 0;
+
+function $(id){ return document.getElementById(id); }
+function loadLedger(){
+  try{ const s = localStorage.getItem(LS.ledger); if(s){ const a = JSON.parse(s); if(Array.isArray(a)&&a.length) return a; } }catch(_){}
+  return JSON.parse(JSON.stringify(DEFAULT_LEDGER));
+}
+function loadCfg(){
+  try{
+    const s = localStorage.getItem(LS.cfg);
+    if(s){
+      const c = JSON.parse(s);
+      // 旧预设迁移：glm-4v-flash 仅 4K 上下文，升级为现行免费视觉模型
+      if(c.model==="glm-4v-flash"){ c.model="glm-4.6v-flash"; c.preset="glm-flash"; }
+      return c;
+    }
+  }catch(_){}
+  return {preset:"glm-flash", ...PRESETS["glm-flash"], key:""};
+}
+function toast(msg, ms){
+  const t = $("toast"); t.textContent = msg; t.style.display="block";
+  clearTimeout(t._timer); t._timer = setTimeout(()=>{ t.style.display="none"; }, ms||2600);
+}
+function closeMask(id){ $(id).classList.remove("show"); }
+
+/* ---------- 模式切换 ---------- */
+function switchMode(mode){
+  state.mode = mode;
+  $("tab-material").classList.toggle("active", mode==="material");
+  $("tab-product").classList.toggle("active", mode==="product");
+  $("ledgerCard").style.display = mode==="material" ? "" : "none";
+  $("filename").value = defaultFilename(mode);
+  renderTable();
+}
+function defaultFilename(mode){
+  const d = new Date();
+  const yy = String(d.getFullYear()).slice(2);
+  const mmdd = String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  return (mode==="material"?"材料报价单-国建":"塑料件报价单-国建") + yy + mmdd + ".xlsx";
+}
+
+/* ---------- 图片 ---------- */
+$("fileInput").addEventListener("change", e=>{ addImages(e.target.files); e.target.value=""; });
+const dz = $("dropzone");
+dz.addEventListener("dragover", e=>{ e.preventDefault(); dz.classList.add("drag"); });
+dz.addEventListener("dragleave", ()=>dz.classList.remove("drag"));
+dz.addEventListener("drop", e=>{ e.preventDefault(); dz.classList.remove("drag"); addImages(e.dataTransfer.files); });
+document.addEventListener("paste", e=>{
+  if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT") return;
+  const items = e.clipboardData && e.clipboardData.items; if(!items) return;
+  const files = [];
+  for(const it of items){ if(it.type.startsWith("image/")){ const f = it.getAsFile(); if(f) files.push(f); } }
+  if(files.length) addImages(files);
+});
+
+function addImages(files){
+  for(const f of files){
+    if(!f.type.startsWith("image/")) continue;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        // 压缩到最长边 1600，控制请求体积
+        const scale = Math.min(1, 1600/Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width*scale); cv.height = Math.round(img.height*scale);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        state.images.push({id:++imgSeq, dataUrl:cv.toDataURL("image/jpeg",0.85), rot:0, name:f.name||"粘贴截图"});
+        renderThumbs();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  }
+}
+function rotateImage(id){
+  const im = state.images.find(x=>x.id===id); if(!im) return;
+  im.rot = (im.rot+90)%360; renderThumbs();
+}
+function removeImage(id){
+  state.images = state.images.filter(x=>x.id!==id); renderThumbs();
+}
+function renderThumbs(){
+  $("thumbs").innerHTML = state.images.map(im=>
+    `<div class="thumb">
+       <div class="imgbox" title="点击放大查看" onclick="openLightbox(${im.id})"><img src="${im.dataUrl}" style="transform:rotate(${im.rot}deg)${im.rot%180?" scale(0.72)":""}"></div>
+       <div class="ops"><button onclick="rotateImage(${im.id})">旋转</button><button onclick="removeImage(${im.id})">删除</button></div>
+     </div>`).join("");
+}
+/* ---------- 放大查看 ---------- */
+let lightboxId = null;
+function openLightbox(id){
+  const im = state.images.find(x=>x.id===id); if(!im) return;
+  lightboxId = id;
+  $("lbName").textContent = im.name || "报价照片";
+  $("lightbox").classList.add("show");
+  payloadImage(im).then(url=>{ if(lightboxId===id) $("lbImg").src = url; });
+}
+function closeLightbox(){ lightboxId = null; $("lightbox").classList.remove("show"); }
+function rotateLightbox(){
+  const im = state.images.find(x=>x.id===lightboxId); if(!im) return;
+  im.rot = (im.rot+90)%360;
+  renderThumbs();
+  payloadImage(im).then(url=>{ if(lightboxId===im.id) $("lbImg").src = url; });
+}
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeLightbox(); });
+// 按旋转角度生成发送用图
+function payloadImage(im){
+  return new Promise(resolve=>{
+    if(im.rot===0) return resolve(im.dataUrl);
+    const img = new Image();
+    img.onload = ()=>{
+      const cv = document.createElement("canvas");
+      const swap = im.rot%180!==0;
+      cv.width = swap?img.height:img.width; cv.height = swap?img.width:img.height;
+      const ctx = cv.getContext("2d");
+      ctx.translate(cv.width/2, cv.height/2);
+      ctx.rotate(im.rot*Math.PI/180);
+      ctx.drawImage(img, -img.width/2, -img.height/2);
+      resolve(cv.toDataURL("image/jpeg",0.85));
+    };
+    img.src = im.dataUrl;
+  });
+}
+
+/* ---------- 识别 ---------- */
+// 本地代理（server.py）：智谱等接口不返回 CORS 头，浏览器直连必被拦，失败时自动改走本机转发
+const PROXY = "http://127.0.0.1:8787";
+async function pingProxy(){
+  try{
+    const ctrl = new AbortController();
+    const t = setTimeout(()=>ctrl.abort(), 1500);
+    const r = await fetch(PROXY+"/ping", {signal:ctrl.signal});
+    clearTimeout(t);
+    if(!r.ok) return false;
+    const j = await r.json();
+    return !!(j && j.proxy==="quote-local");
+  }catch(_){ return false; }
+}
+async function callAPI(bodyObj){
+  const base = state.cfg.base.replace(/\/+$/,"");
+  const headers = {"Content-Type":"application/json","Authorization":"Bearer "+state.cfg.key};
+  const body = JSON.stringify(bodyObj);
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), 120000);
+  try{
+    return await fetch(base+"/chat/completions",{method:"POST",headers,body,signal:ctrl.signal});
+  }catch(err){
+    if(!(err instanceof TypeError)) throw err;
+    // 直连被 CORS/网络拦截 → 尝试本地代理
+    if(await pingProxy()){
+      const c2 = new AbortController();
+      const t2 = setTimeout(()=>c2.abort(), 180000);
+      try{
+        const r = await fetch(PROXY+"/api/chat",{method:"POST",headers:Object.assign({},headers,{"X-Target-Base":base}),body,signal:c2.signal});
+        state.viaProxy = true;
+        return r;
+      }finally{ clearTimeout(t2); }
+    }
+    throw new Error("浏览器跨域(CORS)拦截了直连，且未检测到本地代理。请在项目目录运行 python3 server.py 后重试，或改用「粘贴识别文本」通道。");
+  }finally{ clearTimeout(timer); }
+}
+
+function buildPrompt(mode){
+  if(mode==="material"){
+    return `这是一张手写的塑料材料报价单照片（可能旋转了方向，请先自行判断方向）。纸上每行是：序号、材料名（可能潦草）、每吨价格。
+请逐行提取，输出严格 JSON，不要输出任何其他文字：
+{"rows":[{"seq":1,"name":"尼龙","price":23800}]}
+规则：
+1. seq 是行首序号（1~14 的整数）；price 是行尾价格，通常是 4~5 位整数（单位元/吨）。
+2. 手写数字要仔细辨认（尤其 0/6、1/7、2/3、4/9），价格不要臆造；实在无法辨认的字段填 null。
+3. name 尽量辨认（如 尼龙/ABS/聚丙/聚甲/热/增 等），认不出填 null，不要编造。
+4. 有多少行就输出多少行，保持纸面顺序，不要遗漏空名行。`;
+  }
+  return `这是一张手写的塑料产品报价表照片（可能旋转了方向，请先自行判断方向）。表头从左到右依次是：品号、品名、单重g、材料、模具出数、塑料机克数、每分钟出数费(元)、每分钟出数(只)、每只加工费(元)。
+请逐行提取，输出严格 JSON，不要输出任何其他文字：
+{"rows":[{"code":523337,"name":"上壳","weight":12,"material":"ABS","cavities":"一出二","machine":200,"minuteFee":0.6,"minuteOutput":3,"pieceFee":0.2}]}
+规则：
+1. code 是 6 位数字品号；cavities 形如 一出二/一出四；material 如 ABS/TPE/POM。
+2. 被划掉改写的数字取改写后的值；手写数字仔细辨认，无法辨认的字段填 null，不要臆造。
+3. 有多少行数据就输出多少行，保持纸面顺序。`;
+}
+
+async function recognize(){
+  if(state.busy) return;
+  if(!state.images.length){ toast("先放入照片"); return; }
+  if(!state.cfg.key){ toast("先配置识别 API Key"); openSettings(); return; }
+  const btn = $("btnRecognize");
+  state.busy = true; state.viaProxy = false; btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span><span>识别中…</span>';
+  try{
+    const content = [{type:"text", text:buildPrompt(state.mode)}];
+    for(const im of state.images){
+      content.push({type:"image_url", image_url:{url: await payloadImage(im)}});
+    }
+    const body = {model:state.cfg.model, messages:[{role:"user",content}], temperature:0.1, max_tokens: state.cfg.model==="glm-4v-flash" ? 1024 : 3000};
+    // DeepSeek 默认开思考(high)：推理会吃光 max_tokens 导致正文为空/超时，识别任务直接关闭
+    if(/^deepseek/.test(state.cfg.model)) body.thinking = {type:"disabled"};
+    const resp = await callAPI(body);
+    if(!resp.ok){
+      const t = await resp.text();
+      throw new Error("接口返回 "+resp.status+"："+t.slice(0,300));
+    }
+    const data = await resp.json();
+    const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    const j = extractJSON(typeof text==="string"?text:JSON.stringify(text));
+    if(!j || !j.rows.length) throw new Error("模型未返回可解析的行数据，原始回复："+String(text).slice(0,300));
+    applyRecognized(j.rows);
+    toast("识别完成 "+j.rows.length+" 行"+(state.viaProxy?"（经本地代理）":"")+"，请逐行校对");
+  }catch(err){
+    let msg = err.message||String(err);
+    if(err.name==="AbortError") msg = "识别超时（120秒），可重试或改用粘贴通道";
+    if(err instanceof TypeError) msg = "请求失败：网络或跨域限制。请在项目目录运行 python3 server.py 走本地代理，或用「粘贴识别文本」通道。";
+    toast(msg, 8000);
+  }finally{
+    state.busy = false; btn.disabled = false;
+    btn.innerHTML = "<span>开始自动识别</span>";
+  }
+}
+
+function applyRecognized(recRows){
+  if(state.mode==="material"){
+    state.rows.material = mapMaterialRows(recRows, state.ledger);
+  }else{
+    state.rows.product = recRows.map(normalizeProductRow);
+  }
+  renderTable();
+}
+
+/* ---------- 粘贴 / 手动 / 演示 ---------- */
+function openPaste(){
+  $("pasteHint").textContent = state.mode==="material"
+    ? "材料模式：每行「序号 价格」或「序号 材料名 价格」，也支持 JSON。例：1 尼龙 23800。可以把照片发给豆包/智谱清言让它提取，再把回复粘贴到这里。"
+    : "产品模式：支持 JSON，或每行 9 列（品号 品名 单重 材料 模具出数 机克数 分钟费 分钟出数 加工费），用空格/Tab/逗号分隔。";
+  $("pasteText").value = "";
+  $("pasteMask").classList.add("show");
+}
+function parsePaste(){
+  const text = $("pasteText").value.trim();
+  if(!text){ toast("先粘贴内容"); return; }
+  const rows = state.mode==="material" ? parseMaterialText(text) : parseProductText(text);
+  if(!rows.length){ toast("没解析出数据行，请检查格式"); return; }
+  applyRecognized(rows);
+  closeMask("pasteMask");
+  toast("已填入 "+rows.length+" 行，请校对");
+}
+function manualStart(){
+  if(state.mode==="material"){
+    // 序号与档案全部预填，只需要对着照片敲价格
+    state.rows.material = state.ledger.map(x=>({
+      seq:x.seq, name:x.name, grade:x.grade, factory:x.factory, price:"", lastPrice:x.price, note:""
+    }));
+  }else{
+    state.rows.product = [normalizeProductRow({})];
+  }
+  renderTable();
+  toast(state.mode==="material" ? "已按台账预填 14 行，对照照片填价格即可" : "已建空行，直接填写");
+}
+function loadDemo(){
+  if(state.mode==="material"){
+    applyRecognized([23800,12000,10900,13200,8500,13900,13800,23000,23000,26000,10900,12000,16000,24900]
+      .map((p,i)=>({seq:i+1, price:p})));
+  }else{
+    applyRecognized([
+      {code:523337,name:"上壳",weight:12,material:"ABS",cavities:"一出二",machine:200,minuteFee:0.6,minuteOutput:3,pieceFee:0.2},
+      {code:523338,name:"内套筒",weight:19,material:"ABS",cavities:"一出二",machine:200,minuteFee:0.6,minuteOutput:3,pieceFee:0.2},
+      {code:523339,name:"装饰套筒",weight:24.5,material:"TPE",cavities:"一出二",machine:200,minuteFee:0.6,minuteOutput:2.8,pieceFee:0.21},
+      {code:523341,name:"弹头套筒",weight:20.3,material:"ABS",cavities:"一出二",machine:200,minuteFee:0.6,minuteOutput:3,pieceFee:0.2}
+    ]);
+  }
+  toast("已载入演示数据（来自历史照片），可直接试导出");
+}
+
+/* ---------- 校对表格 ---------- */
+function currentRows(){ return state.rows[state.mode]; }
+function validateRow(row){
+  return state.mode==="material" ? validateMaterialRow(row) : validateProductRow(row);
+}
+function renderTable(){
+  const rows = currentRows();
+  const wrap = $("tablewrap");
+  if(!rows.length){
+    wrap.innerHTML = '<div class="empty">还没有数据。先在上面放照片识别，或点「手动填写」。</div>';
+    $("summary").textContent = "";
+    return;
+  }
+  let head;
+  if(state.mode==="material"){
+    head = "<tr><th><span>序号</span></th><th><span>材料</span></th><th><span>牌号,信息</span></th><th><span>厂家</span></th><th><span>材料价格/吨</span></th><th><span>较上次</span></th><th><span>状态</span></th><th></th></tr>";
+  }else{
+    head = "<tr>" + PRODUCT_FIELDS.map(f=>`<th><span>${f.label}</span></th>`).join("") + "<th><span>状态</span></th><th></th></tr>";
+  }
+  const body = rows.map((r,ri)=>{
+    let tds;
+    if(state.mode==="material"){
+      tds = ["seq","name","grade","factory","price"].map(k=>{
+        const num = (k==="seq"||k==="price");
+        return `<td><input class="${num?"num":""}" data-r="${ri}" data-k="${k}" value="${esc(r[k])}" oninput="onCellInput(this)"></td>`;
+      }).join("");
+      tds += `<td class="diff" id="diff-${ri}">${diffHtml(r)}</td>`;
+    }else{
+      tds = PRODUCT_FIELDS.map(f=>
+        `<td><input class="${f.num?"num":""}" data-r="${ri}" data-k="${f.k}" value="${esc(r[f.k])}" oninput="onCellInput(this)"></td>`).join("");
+    }
+    const msgs = validateRow(r);
+    tds += `<td class="status ${msgs.length?"":"ok"}" id="st-${ri}">${msgs.length?esc(msgs.join("；")):"✓"}</td>`;
+    tds += `<td class="del"><button onclick="delRow(${ri})" title="删除本行">✕</button></td>`;
+    return `<tr>${tds}</tr>`;
+  }).join("");
+  wrap.innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  refreshSummary();
+  markWarnInputs();
+}
+function esc(v){
+  return String(v===null||v===undefined?"":v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+}
+function diffHtml(r){
+  const p = toNum(r.price);
+  if(p===null || !r.lastPrice) return "";
+  const d = p - r.lastPrice;
+  if(d===0) return '<span style="color:var(--sub)">持平</span>';
+  return d>0 ? `<span class="up">↑${d}</span>` : `<span class="down">↓${-d}</span>`;
+}
+function onCellInput(inp){
+  const ri = Number(inp.dataset.r), k = inp.dataset.k;
+  const rows = currentRows(); const row = rows[ri]; if(!row) return;
+  row[k] = inp.value;
+  if(state.mode==="material" && k==="seq"){
+    const item = state.ledger.find(x=>x.seq===toNum(inp.value));
+    if(item){
+      row.name=item.name; row.grade=item.grade; row.factory=item.factory; row.lastPrice=item.price; row.note="";
+      ["name","grade","factory"].forEach(fk=>{
+        const el = document.querySelector(`input[data-r="${ri}"][data-k="${fk}"]`); if(el) el.value = row[fk];
+      });
+    }else{ row.lastPrice=null; row.note="台账无此序号，请核对"; }
+    const d = $("diff-"+ri); if(d) d.innerHTML = diffHtml(row);
+  }
+  if(state.mode==="material" && k==="price"){
+    const d = $("diff-"+ri); if(d) d.innerHTML = diffHtml(row);
+  }
+  const msgs = validateRow(row);
+  if(state.mode==="product" && row.pieceFee!=="" && row.pieceFee!==null){
+    const pf = document.querySelector(`input[data-r="${ri}"][data-k="pieceFee"]`);
+    if(pf && pf.value==="") pf.value = row.pieceFee;
+  }
+  const st = $("st-"+ri);
+  if(st){ st.textContent = msgs.length?msgs.join("；"):"✓"; st.classList.toggle("ok", !msgs.length); }
+  markWarnInputs(); refreshSummary();
+}
+function markWarnInputs(){
+  const rows = currentRows();
+  document.querySelectorAll("#tablewrap input[data-r]").forEach(inp=>{
+    const r = rows[Number(inp.dataset.r)]; if(!r) return;
+    const k = inp.dataset.k;
+    let warn = false;
+    if(state.mode==="material"){
+      if(k==="price"){ const p=toNum(r.price); warn = p===null || p<3000 || p>60000 || (r.lastPrice && Math.abs(p-r.lastPrice)/r.lastPrice>0.3); }
+      if(k==="seq") warn = !state.ledger.find(x=>x.seq===toNum(r.seq));
+    }else{
+      if(k==="code"){ const c=toNum(r.code); warn = c===null || !/^\d{6}$/.test(String(c)); }
+      if(k==="pieceFee"){ const mf=toNum(r.minuteFee),mo=toNum(r.minuteOutput),pf=toNum(r.pieceFee);
+        warn = mf!==null&&mo!==null&&mo>0&&pf!==null&&Math.abs(pf-round3(mf/mo))>0.011; }
+    }
+    inp.classList.toggle("warn", !!warn);
+  });
+}
+function refreshSummary(){
+  const rows = currentRows();
+  let warn = 0; rows.forEach(r=>{ if(validateRow(r).length) warn++; });
+  $("summary").innerHTML = `<span>共 ${rows.length} 行</span>` + (warn?` · <b class="warn">${warn} 行需注意</b>`:` · <span style="color:var(--green)">全部通过</span>`);
+}
+function addRow(){
+  const rows = currentRows();
+  if(state.mode==="material"){
+    const next = rows.length ? Math.max(...rows.map(r=>toNum(r.seq)||0))+1 : 1;
+    const item = state.ledger.find(x=>x.seq===next);
+    rows.push({seq:next, name:item?item.name:"", grade:item?item.grade:"", factory:item?item.factory:"国建", price:"", lastPrice:item?item.price:null, note:""});
+  }else{
+    rows.push(normalizeProductRow({}));
+  }
+  renderTable();
+}
+function delRow(ri){ currentRows().splice(ri,1); renderTable(); }
+
+/* ---------- 导出 ---------- */
+async function exportExcel(){
+  const rows = currentRows();
+  if(!rows.length){ toast("没有可导出的数据"); return; }
+  if(typeof ExcelJS==="undefined"){ toast("Excel 组件还没加载成功（需要联网加载一次），请稍后重试"); return; }
+  let warn = 0; rows.forEach(r=>{ if(validateRow(r).length) warn++; });
+  if(warn && !confirm(`还有 ${warn} 行存在提示（黄色格），确定直接导出吗？`)) return;
+  const btn = $("btnExport"); btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span><span>生成中…</span>';
+  try{
+    const vals = state.mode==="material" ? materialExportValues(rows) : productExportValues(rows);
+    const buf = await buildWorkbookBuffer(ExcelJS, state.mode, vals);
+    let fname = $("filename").value.trim() || defaultFilename(state.mode);
+    if(!/\.xlsx$/i.test(fname)) fname += ".xlsx";
+    const blob = new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    // 材料模式：导出成功后把台账价格更新为本次价格，并记录本次批次
+    if(state.mode==="material"){
+      rows.forEach(r=>{
+        const item = state.ledger.find(x=>x.seq===toNum(r.seq));
+        const p = toNum(r.price);
+        if(item && p!==null) item.price = p;
+      });
+      saveLedger(false); renderLedger();
+      localStorage.setItem(LS.lastM, JSON.stringify({date:new Date().toISOString().slice(0,10), rows}));
+    }else{
+      localStorage.setItem(LS.lastP, JSON.stringify({date:new Date().toISOString().slice(0,10), rows}));
+    }
+    toast("已导出 "+fname+"（"+rows.length+" 行）"+(state.mode==="material"?"，台账价格已更新":""));
+  }catch(err){
+    toast("导出失败："+(err.message||err), 6000);
+  }finally{
+    btn.disabled = false; btn.innerHTML = "<span>导出 Excel</span>";
+  }
+}
+
+/* ---------- 台账 ---------- */
+function renderLedger(){
+  const rows = state.ledger;
+  const body = rows.map((r,i)=>
+    `<tr>
+      <td><input class="num" data-li="${i}" data-lk="seq" value="${esc(r.seq)}" oninput="onLedgerInput(this)"></td>
+      <td><input data-li="${i}" data-lk="name" value="${esc(r.name)}" oninput="onLedgerInput(this)"></td>
+      <td><input data-li="${i}" data-lk="grade" value="${esc(r.grade)}" oninput="onLedgerInput(this)"></td>
+      <td><input data-li="${i}" data-lk="factory" value="${esc(r.factory)}" oninput="onLedgerInput(this)"></td>
+      <td><input class="num" data-li="${i}" data-lk="price" value="${esc(r.price)}" oninput="onLedgerInput(this)"></td>
+      <td class="del"><button onclick="delLedgerRow(${i})">✕</button></td>
+    </tr>`).join("");
+  $("ledgerWrap").innerHTML = `<table><thead><tr><th><span>序号</span></th><th><span>材料</span></th><th><span>牌号,信息</span></th><th><span>厂家</span></th><th><span>上次价格/吨</span></th><th></th></tr></thead><tbody>${body}</tbody></table>`;
+}
+function onLedgerInput(inp){
+  const i = Number(inp.dataset.li), k = inp.dataset.lk;
+  state.ledger[i][k] = (k==="seq"||k==="price") ? toNum(inp.value) : inp.value;
+}
+function addLedgerRow(){
+  const next = state.ledger.length ? Math.max(...state.ledger.map(x=>x.seq||0))+1 : 1;
+  state.ledger.push({seq:next, name:"", grade:"", factory:"国建", price:null});
+  renderLedger();
+}
+function delLedgerRow(i){ state.ledger.splice(i,1); renderLedger(); saveLedger(false); }
+function saveLedger(notify){
+  localStorage.setItem(LS.ledger, JSON.stringify(state.ledger));
+  if(notify) toast("台账已保存到本机浏览器");
+}
+function resetLedger(){
+  if(!confirm("恢复为默认 14 项材料台账？当前修改会被覆盖。")) return;
+  state.ledger = JSON.parse(JSON.stringify(DEFAULT_LEDGER));
+  saveLedger(false); renderLedger(); toast("已恢复默认台账");
+}
+
+/* ---------- 设置 ---------- */
+function openSettings(){
+  $("cfgPreset").value = state.cfg.preset||"custom";
+  $("cfgBase").value = state.cfg.base||"";
+  $("cfgModel").value = state.cfg.model||"";
+  $("cfgKey").value = state.cfg.key||"";
+  $("settingsMask").classList.add("show");
+}
+function applyPreset(){
+  const p = PRESETS[$("cfgPreset").value];
+  if(p){ $("cfgBase").value = p.base; $("cfgModel").value = p.model; }
+}
+function saveSettings(){
+  state.cfg = {
+    preset: $("cfgPreset").value,
+    base: $("cfgBase").value.trim(),
+    model: $("cfgModel").value.trim(),
+    key: $("cfgKey").value.trim()
+  };
+  localStorage.setItem(LS.cfg, JSON.stringify(state.cfg));
+  closeMask("settingsMask"); refreshApiHint(); toast("设置已保存");
+}
+function refreshApiHint(){
+  $("apiHint").textContent = state.cfg.key
+    ? "当前识别模型："+state.cfg.model
+    : "未配置 API Key：可先点右上角设置（推荐免费 GLM-4V-Flash），或用「粘贴识别文本」「手动填写」";
+}
+
+/* ---------- 初始化 ---------- */
+document.querySelectorAll(".mask").forEach(m=>m.addEventListener("click", e=>{ if(e.target===m) m.classList.remove("show"); }));
+switchMode("material");
+renderLedger();
+refreshApiHint();
+</script>
+</body>
+</html>
