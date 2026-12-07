@@ -6,30 +6,30 @@
     <title>嘉游助手 - 课堂互动教学工具</title>
     <style>
         :root {
-            --primary: #06B6D4;
-            --primary-dark: #0891B2;
-            --primary-light: #67E8F9;
-            --primary-glow: rgba(6, 182, 212, 0.4);
-            --secondary: #F97316;
-            --secondary-dark: #EA580C;
-            --accent: #A855F7;
-            --accent-light: #C084FC;
-            --success: #10B981;
-            --success-dark: #059669;
-            --danger: #EF4444;
-            --danger-dark: #DC2626;
-            --bg-dark: #0F172A;
-            --bg-card: #1E293B;
-            --bg-hover: #334155;
-            --border: #475569;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-            --text-muted: #64748B;
-            --radius-sm: 6px;
+            --primary: #4FD8EB;
+            --primary-dark: #22B8CF;
+            --primary-light: #9BEEF7;
+            --primary-glow: rgba(79, 216, 235, 0.35);
+            --secondary: #FBBF24;
+            --secondary-dark: #F59E0B;
+            --accent: #A78BFA;
+            --accent-light: #C4B5FD;
+            --success: #34D399;
+            --success-dark: #10B981;
+            --danger: #F87171;
+            --danger-dark: #EF4444;
+            --bg-dark: #070B14;
+            --bg-card: #0D1322;
+            --bg-hover: #151D33;
+            --border: rgba(255, 255, 255, 0.14);
+            --text-primary: #E8ECF4;
+            --text-secondary: #8B93A7;
+            --text-muted: #5D6579;
+            --radius-sm: 8px;
             --radius-md: 10px;
-            --radius-lg: 14px;
+            --radius-lg: 16px;
             --radius-xl: 20px;
-            --transition: 150ms ease;
+            --transition: 180ms ease;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: "Noto Sans SC", system-ui, sans-serif; background: var(--bg-dark); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
@@ -45,8 +45,8 @@
         .class-input-row input { flex: 1; min-width: 200px; }
         .class-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
         .class-tab { padding: 8px 16px; background: var(--bg-hover); border: 2px solid transparent; border-radius: var(--radius-md); cursor: pointer; font-size: 0.9rem; color: var(--text-secondary); transition: var(--transition); }
-        .class-tab:hover { background: rgba(6, 182, 212, 0.15); border-color: var(--primary); }
-        .class-tab.active { background: rgba(6, 182, 212, 0.2); border-color: var(--primary); color: var(--primary-light); font-weight: 600; }
+        .class-tab:hover { background: rgba(79, 216, 235, 0.15); border-color: var(--primary); }
+        .class-tab.active { background: rgba(79, 216, 235, 0.2); border-color: var(--primary); color: var(--primary-light); font-weight: 600; }
         .class-tab .student-count { font-size: 0.8rem; opacity: 0.7; }
 
         .tab-nav { display: flex; gap: 4px; background: var(--bg-card); border-radius: var(--radius-lg); padding: 6px; margin-bottom: 16px; overflow-x: auto; }
@@ -78,17 +78,17 @@
         .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
         .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
         .btn-icon { padding: 6px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; border-radius: var(--radius-sm); transition: var(--transition); }
-        .btn-icon:hover { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .btn-icon:hover { background: rgba(248, 113, 113, 0.2); color: var(--danger); }
 
         .card { background: var(--bg-hover); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
-        .student-count-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(6, 182, 212, 0.2); color: var(--primary-light); border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; }
+        .student-count-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(79, 216, 235, 0.2); color: var(--primary-light); border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; }
         .student-list-header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
         .student-list-title { font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
         .student-list { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; max-height: 300px; overflow-y: auto; }
         .student-item { display: flex; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); transition: var(--transition); }
         .student-item:last-child { border-bottom: none; }
         .student-item:nth-child(even) { background: rgba(0, 0, 0, 0.15); }
-        .student-item:hover { background: rgba(6, 182, 212, 0.1); }
+        .student-item:hover { background: rgba(79, 216, 235, 0.1); }
         .student-item .序号 { width: 40px; color: var(--text-muted); font-size: 0.85rem; }
         .student-item .姓名 { flex: 1; }
         .student-item .删除 { opacity: 0; transition: var(--transition); }
@@ -100,7 +100,7 @@
         .group-mode-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
         .group-mode-select { display: flex; gap: 8px; }
         .group-mode-btn { padding: 10px 18px; background: var(--bg-dark); border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
-        .group-mode-btn.active { background: rgba(168, 85, 247, 0.2); border-color: var(--accent); color: var(--accent-light); }
+        .group-mode-btn.active { background: rgba(167, 139, 250, 0.2); border-color: var(--accent); color: var(--accent-light); }
         .group-controls { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
         .group-controls input { width: 140px; }
         .group-result-title { font-weight: 600; color: var(--text-secondary); margin-bottom: 14px; }
@@ -149,9 +149,9 @@
         .help-table th, .help-table td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; }
         .help-table th { background: var(--bg-hover); color: var(--primary-light); font-weight: 600; }
         .help-table td { color: var(--text-secondary); }
-        .help-table tr:hover td { background: rgba(6, 182, 212, 0.05); }
+        .help-table tr:hover td { background: rgba(79, 216, 235, 0.05); }
         .help-code { background: var(--bg-dark); padding: 14px 18px; border-radius: var(--radius-md); font-family: monospace; font-size: 0.85rem; color: var(--text-primary); margin: 10px 0; white-space: pre-wrap; line-height: 1.6; border-left: 3px solid var(--primary); }
-        .help-tip { background: rgba(6, 182, 212, 0.1); border: 1px solid var(--primary); border-radius: var(--radius-md); padding: 12px 16px; margin: 12px 0; font-size: 0.9rem; color: var(--primary-light); }
+        .help-tip { background: rgba(79, 216, 235, 0.1); border: 1px solid var(--primary); border-radius: var(--radius-md); padding: 12px 16px; margin: 12px 0; font-size: 0.9rem; color: var(--primary-light); }
         .help-tip::before { content: '💡 '; }
         .help-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
         .help-nav-btn { padding: 8px 16px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-secondary); font-size: 0.85rem; cursor: pointer; transition: var(--transition); }
@@ -165,7 +165,7 @@
         .rollcall-controls { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
         .rollcall-mode-group { display: flex; gap: 6px; }
         .rollcall-mode-btn { padding: 10px 18px; background: var(--bg-dark); border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
-        .rollcall-mode-btn.active { background: rgba(249, 115, 22, 0.2); border-color: var(--secondary); color: var(--secondary); }
+        .rollcall-mode-btn.active { background: rgba(251, 191, 36, 0.2); border-color: var(--secondary); color: var(--secondary); }
         .rollcall-count-control { display: flex; align-items: center; gap: 10px; }
         .rollcall-count-control label { font-weight: 500; color: var(--text-secondary); }
         .rollcall-count-control input { width: 70px; text-align: center; }
@@ -183,14 +183,14 @@
         .rollcall-history { margin-top: 20px; }
         .rollcall-history-title { font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; }
         .rollcall-history-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .rollcall-history-tag { padding: 6px 14px; background: rgba(16, 185, 129, 0.2); color: var(--success); border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        .rollcall-history-tag { padding: 6px 14px; background: rgba(52, 211, 153, 0.2); color: var(--success); border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
 
         /* Questions */
         .question-section { margin-bottom: 24px; }
         .subject-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px; background: var(--bg-dark); border-radius: var(--radius-md); }
         .subject-chip { padding: 8px 16px; background: var(--bg-hover); border: 2px solid transparent; border-radius: 20px; cursor: pointer; font-size: 0.9rem; color: var(--text-secondary); transition: var(--transition); }
         .subject-chip:hover { border-color: var(--accent); }
-        .subject-chip.active { background: rgba(168, 85, 247, 0.2); border-color: var(--accent); color: var(--accent-light); }
+        .subject-chip.active { background: rgba(167, 139, 250, 0.2); border-color: var(--accent); color: var(--accent-light); }
         .subject-chip .remove { margin-left: 8px; opacity: 0.5; cursor: pointer; }
         .subject-chip .remove:hover { opacity: 1; }
         .add-subject-row { display: flex; gap: 10px; margin-bottom: 16px; }
@@ -200,13 +200,13 @@
         .tag-filter label { font-weight: 600; color: var(--text-secondary); }
         .tag-chip { padding: 6px 12px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 16px; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); transition: var(--transition); }
         .tag-chip:hover { border-color: var(--primary); }
-        .tag-chip.active { background: rgba(6, 182, 212, 0.2); border-color: var(--primary); color: var(--primary-light); }
+        .tag-chip.active { background: rgba(79, 216, 235, 0.2); border-color: var(--primary); color: var(--primary-light); }
         .tag-chip .remove { margin-left: 4px; opacity: 0.5; cursor: pointer; }
         .tag-chip .remove:hover { opacity: 1; }
 
         .question-type-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
         .question-type-btn { padding: 8px 16px; background: var(--bg-dark); border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
-        .question-type-btn.active { background: rgba(168, 85, 247, 0.2); border-color: var(--accent); color: var(--accent-light); }
+        .question-type-btn.active { background: rgba(167, 139, 250, 0.2); border-color: var(--accent); color: var(--accent-light); }
 
         .question-form { background: var(--bg-dark); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; }
         .question-form-row { margin-bottom: 14px; }
@@ -232,14 +232,14 @@
         .question-list { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
         .question-item { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
         .question-item:last-child { border-bottom: none; }
-        .question-item:hover { background: rgba(168, 85, 247, 0.05); }
+        .question-item:hover { background: rgba(167, 139, 250, 0.05); }
         .question-item .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-        .question-type-badge { display: inline-block; padding: 4px 10px; background: rgba(168, 85, 247, 0.2); color: var(--accent-light); border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
-        .question-tag-badge { display: inline-block; padding: 4px 8px; background: rgba(6, 182, 212, 0.2); color: var(--primary-light); border-radius: 10px; font-size: 0.7rem; }
+        .question-type-badge { display: inline-block; padding: 4px 10px; background: rgba(167, 139, 250, 0.2); color: var(--accent-light); border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .question-tag-badge { display: inline-block; padding: 4px 8px; background: rgba(79, 216, 235, 0.2); color: var(--primary-light); border-radius: 10px; font-size: 0.7rem; }
         .question-text { font-weight: 500; line-height: 1.5; }
         .question-actions { display: flex; gap: 8px; flex-shrink: 0; }
         .btn-fullscreen { background: var(--accent); color: white; }
-        .btn-fullscreen:hover { background: #9333EA; }
+        .btn-fullscreen:hover { background: #8B5CF6; }
 
         .random-quiz-section { background: var(--bg-dark); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; border: 2px solid var(--success); }
         .random-quiz-title { font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--success); }
@@ -254,7 +254,7 @@
         .fullscreen-question .type-badge { display: inline-block; padding: 8px 24px; background: var(--accent); color: white; border-radius: 24px; font-size: 1.1rem; font-weight: 600; margin-bottom: 32px; }
         .fullscreen-question .question-text { font-size: 2.2rem; font-weight: 700; color: white; line-height: 1.4; margin-bottom: 40px; }
         .fullscreen-question .option-item { color: white; font-size: 1.4rem; margin: 16px 0; padding: 14px 24px; background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); text-align: left; }
-        .fullscreen-question .answer { font-size: 1.5rem; color: var(--success); background: rgba(16, 185, 129, 0.2); padding: 20px 40px; border-radius: var(--radius-lg); border: 2px solid var(--success); display: none; margin-top: 16px; }
+        .fullscreen-question .answer { font-size: 1.5rem; color: var(--success); background: rgba(52, 211, 153, 0.2); padding: 20px 40px; border-radius: var(--radius-lg); border: 2px solid var(--success); display: none; margin-top: 16px; }
         .fullscreen-question .answer.show { display: inline-block; }
         .fullscreen-question .show-answer-btn { padding: 14px 32px; background: var(--success); color: white; border: none; border-radius: var(--radius-md); font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
         .fullscreen-question .show-answer-btn:hover { background: var(--success-dark); }
@@ -271,9 +271,9 @@
         .timer-controls { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
         .timer-mode-group { display: flex; gap: 6px; }
         .timer-mode-btn { padding: 10px 18px; background: var(--bg-dark); border: 2px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
-        .timer-mode-btn.active { background: rgba(6, 182, 212, 0.2); border-color: var(--primary); color: var(--primary-light); }
+        .timer-mode-btn.active { background: rgba(79, 216, 235, 0.2); border-color: var(--primary); color: var(--primary-light); }
         .timer-presets { display: flex; gap: 8px; flex-wrap: wrap; }
-        .timer-preset-btn { padding: 8px 14px; background: rgba(6, 182, 212, 0.1); border: 1px solid var(--primary); color: var(--primary-light); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: var(--transition); }
+        .timer-preset-btn { padding: 8px 14px; background: rgba(79, 216, 235, 0.1); border: 1px solid var(--primary); color: var(--primary-light); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: var(--transition); }
         .timer-preset-btn:hover { background: var(--primary); color: var(--bg-dark); }
         .timer-preset-btn.active { background: var(--primary); color: var(--bg-dark); }
         .timer-controls input { width: 130px; }
@@ -324,12 +324,68 @@
         .mt-24 { margin-top: 24px; }
         .mb-16 { margin-bottom: 16px; }
         .hidden { display: none !important; }
+
+    /* ===== 站点统一背景：极光 + 网格 + 粒子 ===== */
+    html { color-scheme: dark; }
+    .bg-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .bg-aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .3; animation: bgDrift 22s ease-in-out infinite alternate; }
+    .bg-aurora i:nth-child(1) { width: 520px; height: 520px; background: radial-gradient(circle, #1d4ed8, transparent 65%); top: -160px; left: -120px; }
+    .bg-aurora i:nth-child(2) { width: 460px; height: 460px; background: radial-gradient(circle, #7c3aed, transparent 65%); top: 20%; right: -140px; animation-delay: -7s; }
+    .bg-aurora i:nth-child(3) { width: 420px; height: 420px; background: radial-gradient(circle, #0d9488, transparent 65%); bottom: -180px; left: 28%; animation-delay: -14s; }
+    @keyframes bgDrift { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,40px) scale(1.15); } }
+    .bg-grid { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 75%); }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .bg-aurora i { animation: none; } #particles { display: none; } }
+
+    /* ===== 站点统一风格覆盖：毛玻璃 + 霓虹 ===== */
+    .app-container { position: relative; z-index: 1; }
+    .app-header { background: linear-gradient(135deg, rgba(79,216,235,.1), rgba(167,139,250,.06) 55%, rgba(255,255,255,.03)); border: 1px solid rgba(79,216,235,.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .app-header h1 .grad-text { background: linear-gradient(100deg, #4FD8EB 10%, #A78BFA 60%, #F472B6 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .app-header p { color: var(--text-secondary); opacity: 1; }
+    .back-home { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--text-secondary); text-decoration: none; border: 1px solid var(--border); background: rgba(0,0,0,.25); padding: 4px 14px; border-radius: 999px; margin-bottom: 12px; transition: var(--transition); font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .back-home:hover { color: var(--primary-light); border-color: var(--primary); box-shadow: 0 0 14px rgba(79,216,235,.2); }
+    .help-btn { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text-secondary); }
+    .help-btn:hover { color: var(--primary-light); border-color: var(--primary); background: rgba(79,216,235,.1); }
+    .class-management, .tab-nav, .main-content { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); }
+    .tab-btn.active { background: linear-gradient(100deg, rgba(79,216,235,.22), rgba(167,139,250,.22)); color: var(--primary-light); box-shadow: inset 0 0 0 1px rgba(79,216,235,.45); font-weight: 600; }
+    .btn-primary { color: #04121A; }
+    .btn-primary:hover { box-shadow: 0 0 18px rgba(79,216,235,.35); }
+    .btn-secondary { color: #1A1204; }
+    .btn-secondary:hover { box-shadow: 0 0 18px rgba(251,191,36,.3); }
+    .btn-success { color: #04180F; }
+    .btn-fullscreen { color: #0D0618; }
+    input, textarea, select { background: rgba(0,0,0,.3); border-width: 1.5px; }
+    .group-card, .question-form, .subject-bar, .leaderboard, .random-quiz-section { background: rgba(0,0,0,.28); }
+    .rollcall-display { background: rgba(0,0,0,.32); box-shadow: 0 0 44px -12px rgba(251,191,36,.35), inset 0 0 60px rgba(251,191,36,.04); }
+    .rollcall-result .name-item { text-shadow: 0 0 30px rgba(251,191,36,.35); }
+    .timer-display { background: rgba(0,0,0,.32); box-shadow: 0 0 44px -12px rgba(79,216,235,.35), inset 0 0 60px rgba(79,216,235,.04); }
+    .timer-display .time { color: var(--primary-light); text-shadow: 0 0 26px rgba(79,216,235,.4); }
+    .timer-display.warning .time { color: var(--secondary); text-shadow: 0 0 26px rgba(251,191,36,.4); }
+    .timer-display.danger .time { color: var(--danger); text-shadow: 0 0 26px rgba(248,113,113,.4); }
+    .modal, .help-modal-content { background: #0D1424; border: 1px solid rgba(255,255,255,.1); }
+    .help-modal-body::-webkit-scrollbar-track { background: transparent; }
+    .student-item:nth-child(even) { background: rgba(255,255,255,.02); }
+    .leaderboard-item { background: rgba(255,255,255,.04); }
+    .toast.info { color: #04121A; }
+    .toast.success { color: #04180F; }
+    .fullscreen-overlay { background: rgba(4,7,15,.97); }
+    .group-card:hover { box-shadow: 0 0 20px -6px rgba(167,139,250,.3); }
     </style>
 </head>
 <body>
+
+  <div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
     <div class="app-container">
         <header class="app-header">
-            <h1>🎓 嘉游助手 - 课堂互动教学工具</h1>
+            <a class="back-home" href="../"><span>← 返回工具集</span></a>
+            <h1>🎓 <span class="grad-text">嘉游助手 - 课堂互动教学工具</span></h1>
             <p>班级管理 · 随机点名 · 题目互动 · 课堂计时</p>
             <button class="help-btn" onclick="openHelpModal()">📖 使用说明</button>
         </header>
@@ -646,7 +702,7 @@ D. 以上都是
         let selectedSubject = '';
         let selectedTags = [];
 
-        const GROUP_COLORS = ['#06B6D4', '#10B981', '#F97316', '#EF4444', '#A855F7', '#EC4899', '#06B6D4', '#84CC16'];
+        const GROUP_COLORS = ['#4FD8EB', '#34D399', '#FBBF24', '#F87171', '#A78BFA', '#F472B6', '#22D3EE', '#A3E635'];
 
         function loadData() {
             try {
@@ -1856,5 +1912,35 @@ D. 选项D
             }
         });
     </script>
+
+<script>
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var canvas = document.getElementById("particles");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d"), W, H, pts = [];
+  var COUNT = Math.min(55, Math.floor(window.innerWidth / 22)), LINK = 120;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener("resize", resize);
+  for (var i = 0; i < COUNT; i++) pts.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, r: Math.random()*1.4+.5 });
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i]; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fillStyle = "rgba(140,170,220,.4)"; ctx.fill();
+      for (var j = i+1; j < pts.length; j++) {
+        var q = pts[j], dx = p.x-q.x, dy = p.y-q.y, d = dx*dx+dy*dy;
+        if (d < LINK*LINK) {
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle = "rgba(120,160,230," + (1-Math.sqrt(d)/LINK)*.12 + ")"; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
 </body>
 </html>
