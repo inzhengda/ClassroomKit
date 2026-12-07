@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="yingzhengda.online 在线工具集：课堂互动教学、报价拍照生成 Excel 等实用小工具的集合入口。">
+<meta name="description" content="yingzhengda.online 在线工具集：课堂互动教学、报价拍照生成 Excel、拙政园公开课展示等实用小工具的集合入口。">
 <title>应正大 · 在线工具集</title>
 <style>
   :root {
@@ -192,6 +192,7 @@
   }
   .tool-card:nth-child(2) { animation-delay: .12s; }
   .tool-card:nth-child(3) { animation-delay: .24s; }
+  .tool-card:nth-child(4) { animation-delay: .36s; }
   @keyframes rise {
     to { opacity: 1; transform: translateY(0); }
   }
@@ -212,6 +213,7 @@
   }
   .tool-card.cyan   { --glow: rgba(79,216,235,.55);  --glow-shadow: rgba(79,216,235,.22); }
   .tool-card.amber  { --glow: rgba(251,191,36,.55);  --glow-shadow: rgba(251,191,36,.2); }
+  .tool-card.green  { --glow: rgba(52,211,153,.55);  --glow-shadow: rgba(52,211,153,.2); }
   .tool-head {
     display: flex;
     align-items: center;
@@ -229,6 +231,7 @@
   }
   .cyan  .tool-icon { background: rgba(79,216,235,.1); }
   .amber .tool-icon { background: rgba(251,191,36,.1); }
+  .green .tool-icon { background: rgba(52,211,153,.1); }
   .tool-name { font-size: 17.5px; font-weight: 650; }
   .tool-tag {
     font-size: 11.5px;
@@ -259,6 +262,7 @@
   }
   .cyan  .tool-path { color: var(--cyan); }
   .amber .tool-path { color: var(--amber); }
+  .green .tool-path { color: var(--green); }
   .tool-arrow {
     color: var(--text-sub);
     transition: transform .22s ease, color .22s ease;
@@ -308,7 +312,7 @@
       <h1><span>一个域名，</span><span class="grad">一箱工具</span></h1>
       <p class="intro"><span>把日常做的实用小工具放在这里，按路径分发，随取随用。每个工具都是一个独立入口。</span></p>
       <div class="meta-strip">
-        <span><b>2</b> 个工具已上线</span>
+        <span><b>3</b> 个工具已上线</span>
         <span><b>1</b> 个域名</span>
         <span>持续更新中</span>
       </div>
@@ -342,6 +346,21 @@
         <p class="tool-desc"><span>手写报价单拍照上传，视觉模型自动识别，校对后一键导出模板级 Excel。支持粘贴识别文本与手动填写。</span></p>
         <div class="tool-foot">
           <span class="tool-path"><span>/quote/</span></span>
+          <span class="tool-arrow"><span>→</span></span>
+        </div>
+      </a>
+
+      <a class="tool-card green" href="zhuozhengyuan/">
+        <div class="tool-head">
+          <div class="tool-icon"><span>🏯</span></div>
+          <div>
+            <div class="tool-name"><span>拙政园公开课</span></div>
+            <div class="tool-tag"><span>课堂三环节</span></div>
+          </div>
+        </div>
+        <p class="tool-desc"><span>旅游专业公开课展示页：作业点评、知识测验、素材讲解三环节，景点背景视频沉浸式讲解，支持键盘翻页。</span></p>
+        <div class="tool-foot">
+          <span class="tool-path"><span>/zhuozhengyuan/</span></span>
           <span class="tool-arrow"><span>→</span></span>
         </div>
       </a>

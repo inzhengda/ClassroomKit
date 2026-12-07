@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拙政园 · 课堂三环节</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f7f3ea; --card:#fdfbf5; --ink:#33302b; --ink2:#6b6459;
+  --dai:#44605a; --zhu:#b0492f; --zhe:#a3762a; --line:#e4dcc9; --line2:#d5ccb6;
+  --serif:"Noto Serif SC","Kaiti SC","STKaiti","KaiTi",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{color:var(--ink);font-family:var(--sans);font-size:19px;line-height:1.6;overflow:hidden;
+  background:linear-gradient(rgba(247,243,234,.78),rgba(247,243,234,.72)),
+  url("assets/hero_c.jpg") center bottom / cover no-repeat fixed var(--paper);}
+.view{position:fixed;inset:0;display:none;flex-direction:column}
+.view.on{display:flex;animation:viewIn .5s both}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+
+/* ===== 首页 ===== */
+#view-home{align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(rgba(247,243,234,.34),rgba(247,243,234,.10) 42%,rgba(247,243,234,.60)),
+  url("assets/hero_c.jpg") center bottom / cover no-repeat;}
+.home-seal{width:64px;height:64px;margin:0 auto 18px;background:var(--zhu);color:#fdfbf5;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:34px;box-shadow:0 3px 14px rgba(176,73,47,.35)}
+#view-home h1{font-family:var(--serif);font-weight:900;font-size:64px;letter-spacing:.28em;text-indent:.28em;color:var(--ink);text-shadow:0 1px 0 rgba(253,251,245,.8)}
+.home-sub{font-size:22px;color:var(--ink2);letter-spacing:.18em;margin-top:8px}
+.entries{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap;justify-content:center;padding:0 20px}
+.entry{width:270px;background:rgba(253,251,245,.93);border:1px solid var(--line2);border-radius:18px;padding:28px 22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--sans);box-shadow:0 4px 18px rgba(51,48,43,.10);transition:.25s}
+.entry:hover{transform:translateY(-5px);box-shadow:0 8px 26px rgba(51,48,43,.16)}
+.e-seal{width:56px;height:56px;border-radius:14px;color:#fdfbf5;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:28px}
+.entry b{font-family:var(--serif);font-size:27px;letter-spacing:.08em;color:var(--ink)}
+#view-vr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#14120f}
+.vr-home{position:absolute;top:18px;right:20px;z-index:6;border:1px solid rgba(247,243,234,.35);background:rgba(20,18,15,.55);color:#f7f3ea;border-radius:999px;padding:9px 20px;font-size:16px;cursor:pointer;font-family:var(--sans)}
+.vr-home:hover{background:rgba(20,18,15,.78)}
+.entry small{font-size:15px;color:var(--ink2);line-height:1.5}
+
+/* ===== 顶栏 ===== */
+.topbar{flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 26px;background:rgba(247,243,234,.92);border-bottom:1px solid var(--line)}
+.home-btn{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 16px;font-size:16px;cursor:pointer;color:var(--ink2);font-family:var(--sans)}
+.home-btn:hover{color:var(--dai);border-color:var(--dai)}
+.seal{width:40px;height:40px;flex:none;background:var(--zhu);color:#fdfbf5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:22px}
+.topbar .ttl{font-family:var(--serif);font-weight:900;font-size:23px;letter-spacing:.08em}
+.topbar .sub{font-size:15px;color:var(--ink2)}
+.dots{display:flex;gap:12px;margin-left:auto;align-items:center}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--line2);cursor:pointer;transition:.25s}
+.dot.on{background:var(--zhu);transform:scale(1.3)}
+.nav-btns{display:flex;gap:10px}
+.nav-btns button{width:42px;height:42px;border:1px solid var(--line2);background:var(--card);border-radius:50%;cursor:pointer;color:var(--ink);font-size:21px;line-height:1}
+.nav-btns button:hover{border-color:var(--dai);color:var(--dai)}
+.nav-btns button:disabled{opacity:.35;cursor:default}
+
+/* ===== 幻灯片 ===== */
+.slides{flex:1;position:relative;min-height:0;cursor:pointer}
+.slide{position:absolute;inset:0;display:block;padding:0;opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .5s,transform .55s cubic-bezier(.2,.8,.25,1),visibility .5s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide.exit-left{transform:translateX(-60px)}
+.fit{transform-origin:0 0;display:flex;flex-direction:column;padding:24px 34px 28px}
+.anim{opacity:0;transform:translateY(16px)}
+.slide.active .anim{animation:fadeUp .55s both;animation-delay:var(--d,0s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ===== 概览屏 ===== */
+.ov-head{flex:none;margin-bottom:20px}
+.ov-head h1{font-family:var(--serif);font-weight:900;font-size:38px;letter-spacing:.1em}
+.ov-head p{font-size:19px;color:var(--ink2);margin-top:4px;letter-spacing:.04em}
+.ov-grid{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr;gap:24px;flex:1;min-height:0}
+.ov-col{display:flex;flex-direction:column;gap:16px;min-height:0}
+.prob{flex:1;display:flex;align-items:center;gap:22px;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:22px 28px;box-shadow:0 1px 6px rgba(51,48,43,.05)}
+.dim{flex:none;font-family:var(--serif);font-weight:900;font-size:28px;color:#fdfbf5;border-radius:12px;padding:14px 18px;letter-spacing:.15em;writing-mode:vertical-lr;text-orientation:upright;line-height:1.1}
+.prob .pbody b{font-family:var(--serif);font-size:32px;display:block}
+.prob .pbody p{font-size:24px;color:var(--ink2);margin-top:8px;line-height:1.55}
+.panel{border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:20px 26px;box-shadow:0 1px 6px rgba(51,48,43,.05);display:flex;flex-direction:column}
+.panel h3{font-family:var(--serif);font-size:32px;margin-bottom:10px;flex:none;display:flex;align-items:center;gap:10px}
+.panel h3::before{content:"";width:5px;height:22px;background:var(--zhu);border-radius:3px}
+.stat-row{display:flex;align-items:center;gap:16px;flex:1;min-height:0;margin-bottom:0}
+.stat-row .rk{flex:none;width:36px;height:36px;border-radius:50%;background:var(--dai);color:#fdfbf5;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stat-row .sname{flex:none;width:252px;font-size:28px;line-height:1.15}
+.stat-row .sbar{flex:1;height:26px;background:rgba(68,96,90,.08);border-radius:13px;overflow:hidden}
+.stat-row .sbar i{display:block;height:100%;background:linear-gradient(90deg,#5c7a72,#44605a);border-radius:13px}
+.stat-row .sn{flex:none;width:96px;font-size:26px;line-height:1.15;color:var(--ink2);text-align:right}
+.arc-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:none;height:190px;min-height:0}
+.arc-item{position:relative;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.arc-item img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 42px);object-fit:cover;display:block}
+.arc-item .an{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;align-items:center;justify-content:center;font-size:22px;text-align:center;color:var(--ink2);background:#fff}
+
+/* ===== 明细屏 ===== */
+.d-head{flex:none;display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.d-seal{width:58px;height:58px;flex:none;border:2px solid var(--zhu);color:var(--zhu);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:27px;background:var(--card)}
+.d-head h2{font-family:var(--serif);font-weight:900;font-size:34px;letter-spacing:.06em}
+.d-head .who{font-size:18px;color:var(--ink2);margin-top:2px}
+.d-grid{display:grid;grid-template-columns:36% 1fr;gap:24px;flex:1}
+.d-photo{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;box-shadow:0 1px 6px rgba(51,48,43,.05)}
+.d-photo .ph{flex:1;min-height:0;overflow:hidden;background:#fff;position:relative}
+.d-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.d-photo .cap{flex:none;padding:12px 16px;font-size:20px;color:var(--ink2);border-top:1px solid var(--line);text-align:center}
+.d-right{display:flex;flex-direction:column;gap:14px}
+.excerpt{flex:none;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--zhe);border-radius:14px;padding:18px 24px;display:flex;flex-direction:column;justify-content:flex-start}
+.excerpt .el{font-size:18px;color:var(--ink2);letter-spacing:.2em;margin-bottom:8px}
+.excerpt p{font-family:var(--kai);font-size:26px;line-height:1.7;color:#3c372f}
+.cmt{flex:1;display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:14px;padding:14px 22px;background:#fff}
+.cmt .tag{flex:none;font-size:22px;font-weight:700;border-radius:8px;padding:8px 16px;letter-spacing:.12em;color:#fdfbf5}
+.cmt span.tx{font-size:26px;line-height:1.55}
+.tag.hist{background:var(--dai)} .tag.cul{background:var(--zhu)} .tag.build{background:var(--zhe)}
+.tag.good{background:#5c7a72} .tag.todo{background:#8a8175}
+
+/* ===== 知识测验 ===== */
+.quiz-fit{justify-content:center}
+.q-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.q-head h2{font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:.06em}
+.q-text{font-size:30px;font-weight:700;font-family:var(--serif);margin-bottom:28px;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opt{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line2);background:var(--card);border-radius:14px;padding:18px 22px;font-size:26px;cursor:pointer;font-family:var(--sans);color:var(--ink);text-align:left;transition:.2s}
+.opt .ok{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;color:var(--ink2)}
+.opt:hover{border-color:var(--dai)}
+.opt.sel{border-color:var(--dai);background:rgba(68,96,90,.08)}
+.opt.sel .ok{background:var(--dai);border-color:var(--dai);color:#fff}
+.opt.right{border-color:var(--dai);background:rgba(68,96,90,.15)}
+.opt.right .ok{background:var(--dai);border-color:var(--dai);color:#fff}
+.opt.wrong{border-color:var(--zhu);background:rgba(176,73,47,.10)}
+.opt.wrong .ok{background:var(--zhu);border-color:var(--zhu);color:#fff}
+.opts.lock .opt{cursor:default}
+.q-foot{display:flex;align-items:center;gap:16px;margin-top:28px}
+.btn{border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:20px;border-radius:999px;padding:10px 28px;cursor:pointer;font-family:var(--sans);transition:.2s}
+.btn:hover{border-color:var(--dai);color:var(--dai)}
+.btn.main{background:var(--dai);border-color:var(--dai);color:#fdfbf5}
+.btn.main:hover{opacity:.88;color:#fdfbf5}
+.btn.sm{font-size:16px;padding:8px 18px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{border-color:var(--line2);color:var(--ink)}
+.q-res{font-size:24px;font-weight:700;color:var(--dai)}
+.sum-stats{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.sum-chip{font-size:20px;border-radius:999px;padding:8px 24px;border:1px solid var(--line2);background:var(--card);color:var(--ink2)}
+.sum-chip b{font-size:26px;margin-left:4px}
+.sum-row{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 20px;margin-bottom:12px}
+.sum-no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--dai);color:#fdfbf5;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sum-q{flex:1;font-size:21px}
+.sum-a{font-size:19px;color:var(--ink2);white-space:nowrap}
+.sum-res{flex:none;font-size:18px;font-weight:700;border-radius:8px;padding:5px 16px;color:#fdfbf5;letter-spacing:.08em}
+.res-ok{background:#5c7a72} .res-no{background:var(--zhu)} .res-na{background:#8a8175}
+
+/* ===== 素材讲解 ===== */
+.video-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:30px 40px;overflow:hidden}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.v-card{border:1px solid var(--line2);background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(51,48,43,.08)}
+.v-card img{width:100%;height:230px;object-fit:cover;display:block}
+.v-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.v-body b{font-family:var(--serif);font-size:27px;letter-spacing:.06em}
+.v-status{font-size:15px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-status.ready{color:var(--dai);font-weight:700}
+.v-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ===== 背景视频播放器 ===== */
+#player{position:fixed;inset:0;z-index:120;background:#14120f;display:none}
+#player.on{display:block}
+#player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.30),transparent 30%,transparent 62%,rgba(20,18,15,.55))}
+.p-ctrl{position:absolute;top:20px;right:24px;display:flex;gap:10px}
+.p-ctrl button{background:rgba(20,18,15,.55);color:#f7f3ea;border:1px solid rgba(247,243,234,.3);border-radius:999px;padding:9px 20px;font-size:16px;cursor:pointer;font-family:var(--sans)}
+.p-ctrl button:hover{background:rgba(20,18,15,.75)}
+.p-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:16px 24px;background:linear-gradient(transparent,rgba(20,18,15,.78));color:#f7f3ea;flex-wrap:wrap}
+.p-bar button{background:rgba(20,18,15,.5);border:1px solid rgba(247,243,234,.3);color:#f7f3ea;border-radius:999px;padding:7px 16px;font-size:15px;cursor:pointer;font-family:var(--sans);white-space:nowrap}
+.p-bar button:hover{background:rgba(20,18,15,.78)}
+.p-seek{flex:1;min-width:120px;appearance:none;-webkit-appearance:none;height:6px;border-radius:3px;background:rgba(247,243,234,.28);outline:none;cursor:pointer}
+.p-seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#f7f3ea;cursor:pointer}
+.p-time{font-size:14px;min-width:100px;text-align:center;font-variant-numeric:tabular-nums}
+.p-loop{font-size:13px;border:1px solid rgba(247,243,234,.4);border-radius:999px;padding:4px 12px;color:#e8c9a0;white-space:nowrap}
+.p-err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:rgba(20,18,15,.85);color:#f7f3ea;text-align:center;padding:30px}
+.p-err.on{display:flex}
+.p-err b{font-size:26px;font-family:var(--serif)}
+.p-err p{font-size:17px;opacity:.85;max-width:660px;line-height:1.7}
+.p-err button{background:rgba(247,243,234,.14);border:1px solid rgba(247,243,234,.4);color:#f7f3ea;border-radius:999px;padding:10px 26px;font-size:17px;cursor:pointer;font-family:var(--sans)}
+
+/* ===== 灯箱 ===== */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(30,28,25,.86);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lb-in{max-width:min(760px,92vw);max-height:86vh;overflow:auto;background:#fffdf6;border-radius:12px;cursor:default}
+.lb-in img{display:block;max-width:100%;height:auto;margin:0 auto}
+.lb-cap{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:rgba(247,243,234,.75);font-size:16px}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  #view-home h1{font-size:40px}
+  .entries{gap:14px;margin-top:26px}
+  .entry{width:200px;padding:18px 14px}
+  .entry b{font-size:21px}
+  .ov-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .stat-row{flex:none;margin-bottom:10px}
+  .arc-strip{flex:none}
+  .arc-item img{position:static;height:120px}
+  .arc-item .an{position:static;height:auto;padding:9px 8px}
+  .arc-strip{height:auto}
+  .d-grid{grid-template-columns:1fr}
+  .d-photo .ph{flex:none;height:32vh;max-height:none}
+  .topbar .sub{display:none}
+  .ov-head h1{font-size:28px}
+  .prob .pbody b{font-size:22px}
+  .prob .pbody p{font-size:16px}
+  .excerpt p{font-size:18px}
+  .cmt span.tx{font-size:17px}
+  .dim{writing-mode:horizontal-tb;font-size:18px;padding:8px 12px}
+  .q-text{font-size:22px}
+  .opt{font-size:19px;padding:12px 14px}
+  .opts{grid-template-columns:1fr}
+  .v-grid{grid-template-columns:1fr}
+  .v-card img{height:150px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 首页 · 三入口 ===== -->
+<div id="view-home" class="view on">
+  <div>
+    <div class="home-seal"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c7-1 11-8 18-8s11 7 18 8"/><path d="M6 21q-2 0-3-2M42 21q2 0 3-2"/><path d="M24 13V9"/><path d="M13 21v13M35 21v13"/><path d="M9 34h30"/><path d="M19 34v-7h10v7"/></svg></div>
+    <h1>拙政园</h1>
+    <div class="home-sub">旅游服务与管理专业</div>
+    <div class="entries">
+      <button class="entry" onclick="showView('review')">
+        <span class="e-seal" style="background:var(--dai)">评</span>
+        <b>作业点评</b>
+      </button>
+      <button class="entry" onclick="showView('quiz')">
+        <span class="e-seal" style="background:var(--zhe)">测</span>
+        <b>知识测验</b>
+      </button>
+      <button class="entry" onclick="showView('vr')">
+        <span class="e-seal" style="background:#46698c">游</span>
+        <b>VR云游</b>
+      </button>
+      <button class="entry" onclick="showView('video')">
+        <span class="e-seal" style="background:var(--zhu)">讲</span>
+        <b>素材讲解</b>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 环节一 · 作业点评 ===== -->
+<div id="view-review" class="view">
+  <div class="topbar">
+    <button class="home-btn" onclick="showView('home')"><span>⌂ 首页</span></button>
+    <div class="seal"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21c7-1 11-8 18-8s11 7 18 8"/><path d="M6 21q-2 0-3-2M42 21q2 0 3-2"/><path d="M24 13V9"/><path d="M13 21v13M35 21v13"/><path d="M9 34h30"/><path d="M19 34v-7h10v7"/></svg></div>
+    <div>
+      <div class="ttl">拙政园讲解词</div>
+      <div class="sub">旅游服务与管理专业</div>
+    </div>
+    <div class="dots"></div>
+    <div class="nav-btns">
+      <button class="prev" aria-label="上一页">‹</button>
+      <button class="next" aria-label="下一页">›</button>
+    </div>
+  </div>
+  <div class="slides">
+
+  <section class="slide active">
+    <div class="ov-head anim" style="--d:.05s">
+      <h1>讲解词作业 · 作业反馈</h1>
+    </div>
+    <div class="ov-grid">
+      <div class="ov-col">
+        <div class="prob anim" style="--d:.12s">
+          <div class="dim" style="background:var(--dai)"><span>结构</span></div>
+          <div class="pbody">
+            <b>虎头蛇尾</b>
+            <p>若干手稿有开场问候，但结尾缺少结束语和下一步行程引导。</p>
+          </div>
+        </div>
+        <div class="prob anim" style="--d:.2s">
+          <div class="dim" style="background:var(--zhe)"><span>语言</span></div>
+          <div class="pbody">
+            <b>只背书 · 不互动</b>
+            <p>讲解偏书面长句，现场招呼、设问等互动语言偏少。</p>
+          </div>
+        </div>
+        <div class="prob anim" style="--d:.28s">
+          <div class="dim" style="background:var(--zhu)"><span>常识</span></div>
+          <div class="pbody">
+            <b>景点名常识错误</b>
+            <p>正确应为「留听阁」，不少手稿误写成「听留馆」。</p>
+          </div>
+        </div>
+      </div>
+      <div class="ov-col">
+        <div class="panel anim" style="--d:.16s;flex:1">
+          <h3><span>景点选择分布 · 约38人</span></h3>
+          <div class="stat-row"><span class="rk">1</span><span class="sname">远香堂</span><div class="sbar"><i style="width:100%"></i></div><span class="sn">12 人</span></div>
+          <div class="stat-row"><span class="rk">2</span><span class="sname">卅六鸳鸯馆</span><div class="sbar"><i style="width:83%"></i></div><span class="sn">10 人</span></div>
+          <div class="stat-row"><span class="rk">3</span><span class="sname">兰雪堂</span><div class="sbar"><i style="width:67%"></i></div><span class="sn">8 人</span></div>
+          <div class="stat-row"><span class="rk">4</span><span class="sname">与谁同坐轩</span><div class="sbar"><i style="width:33%"></i></div><span class="sn">4 人</span></div>
+          <div class="stat-row"><span class="rk">5</span><span class="sname">小飞虹</span><div class="sbar"><i style="width:25%"></i></div><span class="sn">3 人</span></div>
+          <div class="stat-row"><span class="rk">6</span><span class="sname">秫香馆</span><div class="sbar"><i style="width:8%"></i></div><span class="sn">1 人</span></div>
+        </div>
+        <div class="panel anim" style="--d:.28s;flex:none">
+          <h3><span>手稿示例</span></h3>
+          <div class="arc-strip">
+            <div class="arc-item" onclick="openLB('assets/chenying_c.jpg','陈莹 · 十八曼陀罗花馆')">
+              <img src="assets/chenying_c.jpg" alt="陈莹手稿">
+              <div class="an">陈莹</div>
+            </div>
+            <div class="arc-item" onclick="openLB('assets/chensijia_c.jpg','陈思嘉 · 卅六鸳鸯馆')">
+              <img src="assets/chensijia_c.jpg" alt="陈思嘉手稿">
+              <div class="an">陈思嘉</div>
+            </div>
+            <div class="arc-item" onclick="openLB('assets/jiangmengting_c.jpg','蒋梦婷 · 远香堂')">
+              <img src="assets/jiangmengting_c.jpg" alt="蒋梦婷手稿">
+              <div class="an">蒋梦婷</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="d-head anim" style="--d:.05s">
+      <div class="d-seal"><span>壹</span></div>
+      <div>
+        <h2>十八曼陀罗花馆</h2>
+        <div class="who"><span>学生 · 陈莹 ｜ 手稿原件 ＋ 节选转录 ＋ 点评</span></div>
+      </div>
+    </div>
+    <div class="d-grid">
+      <div class="d-photo anim" style="--d:.12s">
+        <div class="ph"><img src="assets/chenying_c.jpg" alt="陈莹手稿原件" onclick="openLB(this.src,'陈莹 · 十八曼陀罗花馆')"></div>
+        <div class="cap"><span>手稿原件 · 陈莹（点击放大）</span></div>
+      </div>
+      <div class="d-right">
+        <div class="excerpt anim" style="--d:.16s">
+          <div class="el"><span>手稿节选</span></div>
+          <p>各位游客，大家好！我们现在来到拙政园西园的十八曼陀罗花馆。这里的“曼陀罗花”指的是山茶花。古时小院种过十八株名贵的山茶，冬春红白花苞次第开放，满院生香，馆名便由此而来。馆内落地长窗一字排开，梁架简洁，透着江南淡雅朴素的气质。</p>
+        </div>
+        <div class="cmt anim" style="--d:.22s"><span class="tag good">亮点</span><span class="tx">有开场问候；主动辨析“曼陀罗花”并非小说里的神秘花，而是山茶，知识点讲得清楚。</span></div>
+        <div class="cmt anim" style="--d:.28s"><span class="tag hist">历史</span><span class="tx">花馆在西园（晚清补园），与卅六鸳鸯馆同属一座鸳鸯厅；光绪间张履谦植山茶十八株于院中，馆因花得名。</span></div>
+        <div class="cmt anim" style="--d:.34s"><span class="tag cul">人文</span><span class="tx">由山茶耐寒迎春、花期绵长，引申坚韧清雅的品格，借物抒怀自然。</span></div>
+        <div class="cmt anim" style="--d:.4s"><span class="tag build">营造</span><span class="tx">落地长窗一字排开，通风采光；梁架不施繁雕，显出江南淡雅气质。</span></div>
+        <div class="cmt anim" style="--d:.46s"><span class="tag todo">待改进</span><span class="tx">没有结束语与下一步引导；长句偏多，现场口语互动还可再多些。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="d-head anim" style="--d:.05s">
+      <div class="d-seal"><span>贰</span></div>
+      <div>
+        <h2>卅六鸳鸯馆</h2>
+        <div class="who"><span>学生 · 陈思嘉 ｜ 手稿原件 ＋ 节选转录 ＋ 点评</span></div>
+      </div>
+    </div>
+    <div class="d-grid">
+      <div class="d-photo anim" style="--d:.12s">
+        <div class="ph"><img src="assets/chensijia_c.jpg" alt="陈思嘉手稿原件" onclick="openLB(this.src,'陈思嘉 · 卅六鸳鸯馆')"></div>
+        <div class="cap"><span>手稿原件 · 陈思嘉（点击放大）</span></div>
+      </div>
+      <div class="d-right">
+        <div class="excerpt anim" style="--d:.16s">
+          <div class="el"><span>手稿节选</span></div>
+          <p>各位游客，大家好！现在我们来到拙政园西花园的核心建筑——卅六鸳鸯馆。这座厅堂一厅分南北：北厅因门前池水曾饲养三十六对鸳鸯得名；南厅是十八曼陀罗花馆，因院内栽植十八株山茶花而得名。顶部拱形卷棚结构无需扩音设备，歌声便回旋婉转、余音绕梁；窗格镶嵌蓝白色进口玻璃，晴天透光时室内宛若雪景。四角耳房是旧时乐师化妆休憩之处。</p>
+        </div>
+        <div class="cmt anim" style="--d:.22s"><span class="tag good">亮点</span><span class="tx">南北双厅得名讲得清楚，还抓住声学卷棚、蓝玻璃、耳房三个别人少讲的细节。</span></div>
+        <div class="cmt anim" style="--d:.28s"><span class="tag hist">历史</span><span class="tx">此馆属晚清西园“补园”，是园主拍曲宴客之所，昆曲水磨腔曾在此绕梁。</span></div>
+        <div class="cmt anim" style="--d:.34s"><span class="tag cul">人文</span><span class="tx">“卅六”对“十八”，数字成对成联——中国园林“景在名中”的起名功夫。</span></div>
+        <div class="cmt anim" style="--d:.4s"><span class="tag build">营造</span><span class="tx">卷棚顶聚音反射、耳房作后台、蓝玻璃滤光成雪景——声学与光学都为造园服务。</span></div>
+        <div class="cmt anim" style="--d:.46s"><span class="tag todo">待改进</span><span class="tx">笔误“来到是”应为“来到的是”；缺结束语与下一步引导；书面长句多，互动语偏少。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="d-head anim" style="--d:.05s">
+      <div class="d-seal"><span>叁</span></div>
+      <div>
+        <h2>远香堂</h2>
+        <div class="who"><span>学生 · 蒋梦婷 ｜ 手稿原件 ＋ 节选转录 ＋ 点评</span></div>
+      </div>
+    </div>
+    <div class="d-grid">
+      <div class="d-photo anim" style="--d:.12s">
+        <div class="ph"><img src="assets/jiangmengting_c.jpg" alt="蒋梦婷手稿原件" onclick="openLB(this.src,'蒋梦婷 · 远香堂')"></div>
+        <div class="cap"><span>手稿原件 · 蒋梦婷（点击放大）</span></div>
+      </div>
+      <div class="d-right">
+        <div class="excerpt anim" style="--d:.16s">
+          <div class="el"><span>手稿节选</span></div>
+          <p>各位游客朋友们，大家好！眼前这座雅致建筑就是拙政园中部核心——远香堂。它始建于明代正德年间，园主王献臣曾在此迎客宴游；现存建筑为清代乾隆年间修缮重建，青石基座仍是明代原物。它是典型“四面厅”，单檐歇山顶，落地长窗通透，堂内不设立柱。堂名取自《爱莲说》“香远益清”，堂前荷池遍植荷花。</p>
+        </div>
+        <div class="cmt anim" style="--d:.22s"><span class="tag good">亮点</span><span class="tx">开场完整（称呼＋问候＋引入）；历史脉络清晰：正德始建、乾隆重建、明代基座遗存。</span></div>
+        <div class="cmt anim" style="--d:.28s"><span class="tag hist">历史</span><span class="tx">王献臣正德年间建拙政园；现存厅堂为清代重修，基座留存明代古建肌理。</span></div>
+        <div class="cmt anim" style="--d:.34s"><span class="tag cul">人文</span><span class="tx">以荷喻君子之德，把建筑、人文与自然景致融在一起，立意到位。</span></div>
+        <div class="cmt anim" style="--d:.4s"><span class="tag build">营造</span><span class="tx">“四面厅”形制、单檐歇山顶、落地长窗、不设立柱、借景，概括准确。</span></div>
+        <div class="cmt anim" style="--d:.46s"><span class="tag todo">待改进</span><span class="tx">笔误“用林”应为“园林”，标点有小瑕疵；史料细节建议核实；缺结束语。</span></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<!-- ===== 环节二 · 知识测验 ===== -->
+<div id="view-quiz" class="view">
+  <div class="topbar">
+    <button class="home-btn" onclick="showView('home')"><span>⌂ 首页</span></button>
+    <div class="seal"><span>测</span></div>
+    <div>
+      <div class="ttl">知识测验</div>
+    </div>
+    <div class="dots"></div>
+  </div>
+  <div class="slides">
+
+  <section class="slide active" data-ans="A">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>壹</span></div><h2>第 1 题</h2></div>
+    <p class="q-text anim" style="--d:.1s">以下素有“园林之城”美誉的是＿＿＿＿？</p>
+    <div class="opts anim" style="--d:.16s">
+      <button class="opt" data-k="A"><span class="ok">A</span><span>苏州</span></button>
+      <button class="opt" data-k="B"><span class="ok">B</span><span>扬州</span></button>
+      <button class="opt" data-k="C"><span class="ok">C</span><span>杭州</span></button>
+      <button class="opt" data-k="D"><span class="ok">D</span><span>嘉兴</span></button>
+    </div>
+    <div class="q-foot anim" style="--d:.22s">
+      <button class="btn main reveal"><span>揭晓答案</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+      <span class="q-res"></span>
+    </div>
+  </section>
+
+  <section class="slide" data-ans="B">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>贰</span></div><h2>第 2 题</h2></div>
+    <p class="q-text anim" style="--d:.1s">＿＿＿＿是苏州园林中面积最大的古典山水园林。</p>
+    <div class="opts anim" style="--d:.16s">
+      <button class="opt" data-k="A"><span class="ok">A</span><span>沧浪亭</span></button>
+      <button class="opt" data-k="B"><span class="ok">B</span><span>拙政园</span></button>
+      <button class="opt" data-k="C"><span class="ok">C</span><span>留园</span></button>
+      <button class="opt" data-k="D"><span class="ok">D</span><span>环秀山庄</span></button>
+    </div>
+    <div class="q-foot anim" style="--d:.22s">
+      <button class="btn main reveal"><span>揭晓答案</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+      <span class="q-res"></span>
+    </div>
+  </section>
+
+  <section class="slide" data-ans="C">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>叁</span></div><h2>第 3 题</h2></div>
+    <p class="q-text anim" style="--d:.1s">＿＿＿＿是苏州拙政园的主人。</p>
+    <div class="opts anim" style="--d:.16s">
+      <button class="opt" data-k="A"><span class="ok">A</span><span>刘恕</span></button>
+      <button class="opt" data-k="B"><span class="ok">B</span><span>潘允端</span></button>
+      <button class="opt" data-k="C"><span class="ok">C</span><span>王献臣</span></button>
+      <button class="opt" data-k="D"><span class="ok">D</span><span>黄志筠</span></button>
+    </div>
+    <div class="q-foot anim" style="--d:.22s">
+      <button class="btn main reveal"><span>揭晓答案</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+      <span class="q-res"></span>
+    </div>
+  </section>
+
+  <section class="slide" data-ans="C">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>肆</span></div><h2>第 4 题</h2></div>
+    <p class="q-text anim" style="--d:.1s">拙政园分为哪几个部分？</p>
+    <div class="opts anim" style="--d:.16s">
+      <button class="opt" data-k="A"><span class="ok">A</span><span>东、西</span></button>
+      <button class="opt" data-k="B"><span class="ok">B</span><span>南、北</span></button>
+      <button class="opt" data-k="C"><span class="ok">C</span><span>东、中、西</span></button>
+      <button class="opt" data-k="D"><span class="ok">D</span><span>南、中、北</span></button>
+    </div>
+    <div class="q-foot anim" style="--d:.22s">
+      <button class="btn main reveal"><span>揭晓答案</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+      <span class="q-res"></span>
+    </div>
+  </section>
+
+  <section class="slide" data-ans="A">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>伍</span></div><h2>第 5 题</h2></div>
+    <p class="q-text anim" style="--d:.1s">拙政园建成于＿＿＿＿？</p>
+    <div class="opts anim" style="--d:.16s">
+      <button class="opt" data-k="A"><span class="ok">A</span><span>明</span></button>
+      <button class="opt" data-k="B"><span class="ok">B</span><span>唐</span></button>
+      <button class="opt" data-k="C"><span class="ok">C</span><span>清</span></button>
+      <button class="opt" data-k="D"><span class="ok">D</span><span>汉</span></button>
+    </div>
+    <div class="q-foot anim" style="--d:.22s">
+      <button class="btn main reveal"><span>揭晓答案</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+      <span class="q-res"></span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="q-head anim" style="--d:.05s"><div class="d-seal"><span>汇</span></div><h2>答题汇总</h2></div>
+    <div id="quizSum"></div>
+    <div class="q-foot anim" style="--d:.5s">
+      <button class="btn main" onclick="restartQuiz()"><span>↻ 重新答题</span></button>
+      <button class="btn" onclick="showView('home')"><span>⌂ 返回首页</span></button>
+      <button class="btn q-prev"><span>‹ 上一题</span></button>
+      <button class="btn q-next"><span>下一题 ›</span></button>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<!-- ===== 环节三 · 素材讲解 ===== -->
+<div id="view-video" class="view">
+  <div class="topbar">
+    <button class="home-btn" onclick="showView('home')"><span>⌂ 首页</span></button>
+    <div class="seal"><span>讲</span></div>
+    <div>
+      <div class="ttl">素材讲解 · 背景视频</div>
+    </div>
+  </div>
+  <div class="video-wrap">
+    <div class="v-grid" id="vGrid"></div>
+  </div>
+</div>
+
+<!-- ===== 环节四 · VR 全景（在线） ===== -->
+<div id="view-vr" class="view">
+  <iframe id="vrFrame" title="拙政园 VR 全景" allowfullscreen allow="fullscreen; gyroscope; accelerometer"></iframe>
+  <button class="vr-home" onclick="showView('home')"><span>⌂ 首页</span></button>
+</div>
+
+<!-- ===== 背景播放器 ===== -->
+<div id="player">
+  <video id="pv" loop playsinline></video>
+  <div class="p-shade"></div>
+  <div class="p-ctrl">
+    <button onclick="exitPlayer()"><span>✕ 退出</span></button>
+  </div>
+  <div class="p-bar">
+    <button id="pPP" onclick="togglePP()"><span>暂停</span></button>
+    <input type="range" class="p-seek" id="pSeek" min="0" max="1000" value="0" aria-label="进度">
+    <span class="p-time" id="pTime">00:00 / 00:00</span>
+    <button id="pMute" onclick="toggleMute()"><span>静音</span></button>
+    <span class="p-loop">循环播放</span>
+    <button onclick="switchSlot(-1)"><span>‹ 上一景</span></button>
+    <button onclick="switchSlot(1)"><span>下一景 ›</span></button>
+  </div>
+  <div class="p-err" id="pErr">
+    <b>未找到视频文件</b>
+    <p id="pErrText"></p>
+    <button onclick="errPick()"><span>选择本地视频</span></button>
+    <button onclick="exitPlayer()"><span>返回</span></button>
+  </div>
+</div>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lb-in" id="lbIn"></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<input type="file" id="vFile" accept="video/*" style="display:none">
+
+<script>
+/* ===== 视图切换 ===== */
+var activeView = "home", activeDeck = null;
+function showView(id){
+  document.querySelectorAll(".view").forEach(function(v){
+    v.classList.toggle("on", v.id === "view-" + id);
+  });
+  var vf = document.getElementById("vrFrame");
+  if(id === "vr"){
+    if(!vf.src || vf.src === "about:blank") vf.src = "https://vr.szjlxx.cn/zzy/pano/tour_fly.html";
+  }else if(vf.src && vf.src !== "about:blank"){
+    vf.src = "about:blank"; /* 离开VR即卸载页面，停止其音乐与进程 */
+  }
+  activeView = id;
+  activeDeck = (id === "review") ? decks.review : (id === "quiz") ? decks.quiz : null;
+  if(id === "review") decks.review.reset();
+  if(id === "quiz") restartQuiz();
+  if(activeDeck) activeDeck.fitAll();
+  if(id !== "video") exitPlayer();
+}
+
+/* ===== 自适应一屏铺满（无滚动） ===== */
+function fitSlide(sl){
+  var f = sl.querySelector(".fit");
+  if(!f) return;
+  var aw = sl.clientWidth, ah = sl.clientHeight;
+  if(!aw || !ah) return;
+  f.style.transform = "none";
+  f.style.width = aw + "px";
+  f.style.height = "auto";
+  var nh = f.scrollHeight;
+  var s = Math.min(1, ah / nh);
+  if(s < 1){
+    f.style.width = Math.ceil(aw / s) + "px";
+    nh = f.scrollHeight;
+    s = Math.min(1, ah / nh);
+  }
+  f.style.width = Math.ceil(aw / s) + "px";
+  f.style.height = Math.ceil(ah / s) + "px";
+  f.style.transform = "scale(" + s + ")";
+  var over = f.scrollHeight - Math.ceil(ah / s);
+  if(over > 2){
+    s = Math.min(1, ah / f.scrollHeight);
+    f.style.width = Math.ceil(aw / s) + "px";
+    f.style.height = Math.ceil(ah / s) + "px";
+    f.style.transform = "scale(" + s + ")";
+  }
+}
+
+/* ===== 通用翻页deck ===== */
+function makeDeck(rootId, labels, quizMode, onEnter){
+  var root = document.getElementById(rootId);
+  var slides = Array.prototype.slice.call(root.querySelectorAll(".slide"));
+  slides.forEach(function(sl){
+    var f = document.createElement("div");
+    f.className = "fit" + (quizMode ? " quiz-fit" : "");
+    while(sl.firstChild) f.appendChild(sl.firstChild);
+    sl.appendChild(f);
+  });
+  var cur = 0, animating = false;
+  var dotsBox = root.querySelector(".dots");
+  labels.forEach(function(l, i){
+    var d = document.createElement("div");
+    d.className = "dot" + (i === 0 ? " on" : "");
+    d.title = l;
+    d.onclick = function(){ go(i); };
+    dotsBox.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+  var prevB = root.querySelector(".prev"), nextB = root.querySelector(".next");
+  if(prevB) prevB.onclick = function(){ go(cur - 1); };
+  if(nextB) nextB.onclick = function(){ go(cur + 1); };
+  Array.prototype.slice.call(root.querySelectorAll(".q-prev")).forEach(function(b){ b.onclick = function(){ go(cur - 1); }; });
+  Array.prototype.slice.call(root.querySelectorAll(".q-next")).forEach(function(b){ b.onclick = function(){ go(cur + 1); }; });
+  function refresh(){
+    dots.forEach(function(d, i){ d.classList.toggle("on", i === cur); });
+    if(prevB) prevB.disabled = cur === 0;
+    if(nextB) nextB.disabled = cur === slides.length - 1;
+    Array.prototype.slice.call(root.querySelectorAll(".q-prev")).forEach(function(b){ b.disabled = cur === 0; });
+    Array.prototype.slice.call(root.querySelectorAll(".q-next")).forEach(function(b){ b.disabled = cur === slides.length - 1; });
+  }
+  function restartAnim(sl){
+    var els = sl.querySelectorAll(".anim");
+    els.forEach(function(el){ el.style.animation = "none"; });
+    void sl.offsetWidth;
+    els.forEach(function(el){ el.style.animation = ""; });
+  }
+  function go(i){
+    if(animating || i < 0 || i >= slides.length || i === cur) return;
+    animating = true;
+    var old = slides[cur], next = slides[i];
+    old.classList.add("exit-left");
+    old.classList.remove("active");
+    next.classList.remove("exit-left");
+    next.classList.add("active");
+    restartAnim(next);
+    if(onEnter) onEnter(i);
+    fitSlide(next);
+    cur = i;
+    refresh();
+    setTimeout(function(){ animating = false; old.classList.remove("exit-left"); }, 550);
+  }
+  function fitAll(){ slides.forEach(fitSlide); }
+  refresh();
+  fitAll();
+  function reset(){
+    slides.forEach(function(sl, i){ sl.classList.toggle("active", i === 0); sl.classList.remove("exit-left"); });
+    cur = 0; animating = false;
+    refresh(); restartAnim(slides[0]); fitSlide(slides[0]);
+    if(onEnter) onEnter(0);
+  }
+  return { go: go, fitAll: fitAll, reset: reset, next: function(){ go(cur + 1); }, prev: function(){ go(cur - 1); } };
+}
+
+var decks = {
+  review: makeDeck("view-review", ["概览", "陈莹", "陈思嘉", "蒋梦婷"], false),
+  quiz: makeDeck("view-quiz", ["第1题", "第2题", "第3题", "第4题", "第5题", "汇总"], true, function(i){
+    if(i === 5) renderQuizSummary();
+  })
+};
+function fitAllDecks(){ for(var k in decks) decks[k].fitAll(); }
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAllDecks);
+window.addEventListener("load", fitAllDecks);
+
+/* ===== 知识测验交互与汇总 ===== */
+var QSHORT = ["素有“园林之城”美誉", "面积最大的古典山水园林", "拙政园的主人", "拙政园分区", "建成朝代"];
+var quizState = [0,1,2,3,4].map(function(){ return { sel: null, rev: false, ans: null }; });
+var quizResetters = [];
+function restartQuiz(){ quizResetters.forEach(function(f){ f(); }); decks.quiz.reset(); }
+function renderQuizSummary(){
+  var ok = 0, no = 0, na = 0, html = "";
+  quizState.forEach(function(st, i){
+    var res, cls;
+    if(st.rev && st.sel === st.ans){ res = "正确"; cls = "res-ok"; ok++; }
+    else if(st.rev && st.sel){ res = "错误"; cls = "res-no"; no++; }
+    else { res = "未答"; cls = "res-na"; na++; }
+    html += '<div class="sum-row anim" style="--d:' + (0.1 + i * 0.07).toFixed(2) + 's">'
+      + '<span class="sum-no">' + (i + 1) + '</span>'
+      + '<span class="sum-q">' + QSHORT[i] + '</span>'
+      + '<span class="sum-a">你的答案 ' + (st.sel || "—") + ' · 正确 ' + st.ans + '</span>'
+      + '<span class="sum-res ' + cls + '">' + res + '</span></div>';
+  });
+  document.getElementById("quizSum").innerHTML =
+    '<div class="sum-stats anim" style="--d:.05s">'
+    + '<span class="sum-chip" style="color:var(--dai)">答对<b>' + ok + '</b></span>'
+    + '<span class="sum-chip" style="color:var(--zhu)">答错<b>' + no + '</b></span>'
+    + '<span class="sum-chip">未答<b>' + na + '</b></span>'
+    + '<span class="sum-chip">正确率<b>' + Math.round(ok / 5 * 100) + '%</b></span></div>' + html;
+}
+Array.prototype.slice.call(document.querySelectorAll("#view-quiz .slide[data-ans]")).forEach(function(sl, idx){
+  var ans = sl.dataset.ans;
+  quizState[idx].ans = ans;
+  var opts = Array.prototype.slice.call(sl.querySelectorAll(".opt"));
+  var revealed = false;
+  opts.forEach(function(o){
+    o.onclick = function(){
+      if(revealed) return;
+      opts.forEach(function(x){ x.classList.remove("sel"); });
+      o.classList.add("sel");
+      quizState[idx].sel = o.dataset.k;
+    };
+  });
+  var res = sl.querySelector(".q-res");
+  sl.querySelector(".reveal").onclick = function(){
+    if(revealed) return;
+    revealed = true;
+    quizState[idx].rev = true;
+    sl.querySelector(".opts").classList.add("lock");
+    opts.forEach(function(o){
+      if(o.dataset.k === ans) o.classList.add("right");
+      else if(o.classList.contains("sel")) o.classList.add("wrong");
+    });
+    var sel = sl.querySelector(".opt.sel");
+    if(sel && sel.dataset.k === ans){ res.textContent = "回答正确 ✓"; res.style.color = "var(--dai)"; }
+    else { res.textContent = "正确答案：" + ans; res.style.color = sel ? "var(--zhu)" : "var(--dai)"; }
+  };
+  function doReset(){
+    revealed = false;
+    quizState[idx].rev = false;
+    quizState[idx].sel = null;
+    sl.querySelector(".opts").classList.remove("lock");
+    opts.forEach(function(o){ o.classList.remove("sel", "right", "wrong"); });
+    res.textContent = "";
+  }
+  quizResetters.push(doReset);
+});
+
+/* ===== 素材讲解 · 三个视频位（同目录相对引用） ===== */
+/* rel 为与 HTML 同目录的视频文件名；override 为课堂临时选择的本地视频 */
+var SLOTS = [
+  { name: "远香堂", poster: "assets/yuanxiang_c.jpg", rel: "远香堂.mp4", override: "", label: "" },
+  { name: "卅六鸳鸯馆", poster: "assets/yuanyang_c.jpg", rel: "卅六鸳鸯馆.mp4", override: "", label: "" },
+  { name: "兰雪堂", poster: "assets/lanxue_c.jpg", rel: "兰雪堂.mp4", override: "", label: "" }
+];
+var pendingSlot = -1, curSlot = -1;
+function probeSlot(s, cb){
+  var v = document.createElement("video");
+  v.preload = "metadata"; v.muted = true;
+  var done = false;
+  function fin(ok){ if(done) return; done = true; cb(ok); }
+  v.onloadedmetadata = function(){ fin(true); };
+  v.onerror = function(){ fin(false); };
+  setTimeout(function(){ fin(false); }, 4000);
+  v.src = s.rel;
+}
+function renderVCards(){
+  var g = document.getElementById("vGrid");
+  g.innerHTML = "";
+  SLOTS.forEach(function(s, i){
+    var card = document.createElement("div");
+    card.className = "v-card";
+    var img = document.createElement("img");
+    img.src = s.poster; img.alt = s.name;
+    var body = document.createElement("div");
+    body.className = "v-body";
+    var b = document.createElement("b"); b.textContent = s.name;
+    var st = document.createElement("div");
+    st.className = "v-status";
+    if(s.override){
+      st.className = "v-status ready";
+      st.textContent = "已就绪 · " + s.label;
+    }else{
+      st.textContent = "检测同目录视频…";
+      probeSlot(s, function(ok){
+        if(s.override) return;
+        st.className = "v-status" + (ok ? " ready" : "");
+        st.textContent = ok ? ("目录视频已就绪 · " + s.rel) : ("同目录待放入：" + s.rel);
+      });
+    }
+    var btns = document.createElement("div");
+    btns.className = "v-btns";
+    var pick = document.createElement("button");
+    pick.className = "btn sm";
+    pick.innerHTML = "<span>选择视频</span>";
+    pick.onclick = function(){ pendingSlot = i; document.getElementById("vFile").click(); };
+    var play = document.createElement("button");
+    play.className = "btn sm main";
+    play.innerHTML = "<span>播放背景</span>";
+    play.onclick = function(){ playSlot(i); };
+    btns.appendChild(pick); btns.appendChild(play);
+    body.appendChild(b); body.appendChild(st); body.appendChild(btns);
+    card.appendChild(img); card.appendChild(body);
+    g.appendChild(card);
+  });
+}
+document.getElementById("vFile").addEventListener("change", function(e){
+  var f = e.target.files[0];
+  if(f && pendingSlot >= 0){
+    var s = SLOTS[pendingSlot];
+    if(s.override && s.override.indexOf("blob:") === 0) URL.revokeObjectURL(s.override);
+    s.override = URL.createObjectURL(f);
+    s.label = f.name;
+    renderVCards();
+    if(document.getElementById("player").classList.contains("on") && pendingSlot === curSlot) playSlot(curSlot);
+  }
+  e.target.value = "";
+});
+
+/* ===== 内嵌播放器：循环播放 · 仅手动切换 ===== */
+var pv = document.getElementById("pv");
+var pSeek = document.getElementById("pSeek");
+function fmt(t){
+  if(!isFinite(t)) t = 0;
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+pv.addEventListener("timeupdate", function(){
+  if(pv.duration){
+    pSeek.value = Math.round(pv.currentTime / pv.duration * 1000);
+    document.getElementById("pTime").textContent = fmt(pv.currentTime) + " / " + fmt(pv.duration);
+  }
+});
+pv.addEventListener("loadedmetadata", function(){
+  document.getElementById("pErr").classList.remove("on");
+  document.getElementById("pTime").textContent = fmt(0) + " / " + fmt(pv.duration);
+});
+pv.addEventListener("error", function(){
+  if(!document.getElementById("player").classList.contains("on")) return;
+  var s = SLOTS[curSlot] || {};
+  document.getElementById("pErrText").textContent = "请把「" + (s.rel || "视频文件") + "」放在 HTML 同一目录后重试（整个文件夹拷贝到其它电脑同样可播放），或临时选择本地视频。";
+  document.getElementById("pErr").classList.add("on");
+});
+pSeek.addEventListener("input", function(){
+  if(pv.duration) pv.currentTime = pSeek.value / 1000 * pv.duration;
+});
+function playSlot(i){
+  var s = SLOTS[i];
+  curSlot = i;
+  pv.src = s.override || s.rel;
+  pv.loop = true;
+  pv.muted = false;
+  pSeek.value = 0;
+  document.getElementById("pMute").innerHTML = "<span>静音</span>";
+  document.getElementById("pPP").innerHTML = "<span>暂停</span>";
+  document.getElementById("pErr").classList.remove("on");
+  document.getElementById("player").classList.add("on");
+  pv.play().catch(function(){});
+}
+function switchSlot(d){
+  if(curSlot < 0) return;
+  playSlot((curSlot + d + SLOTS.length) % SLOTS.length);
+}
+function errPick(){
+  pendingSlot = curSlot;
+  document.getElementById("vFile").click();
+}
+function exitPlayer(){
+  pv.pause();
+  document.getElementById("player").classList.remove("on");
+}
+function toggleMute(){
+  pv.muted = !pv.muted;
+  document.getElementById("pMute").innerHTML = pv.muted ? "<span>取消静音</span>" : "<span>静音</span>";
+}
+function togglePP(){
+  if(pv.paused){ pv.play(); document.getElementById("pPP").innerHTML = "<span>暂停</span>"; }
+  else { pv.pause(); document.getElementById("pPP").innerHTML = "<span>播放</span>"; }
+}
+renderVCards();
+
+/* ===== 单击页面翻页（避开按钮/选项/图片等交互元素） ===== */
+document.querySelectorAll("#view-review .slides, #view-quiz .slides").forEach(function(box){
+  box.addEventListener("click", function(e){
+    if(e.target.closest("button, a, input, .dot, [onclick]")) return;
+    if(document.getElementById("lightbox").classList.contains("open")) return;
+    if(activeDeck) activeDeck.next();
+  });
+});
+
+/* ===== 键盘 / 触屏 ===== */
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    if(activeView === "vr"){ showView("home"); return; }
+    if(document.getElementById("player").classList.contains("on")) exitPlayer();
+    document.getElementById("lightbox").classList.remove("open");
+    return;
+  }
+  if(document.getElementById("lightbox").classList.contains("open")) return;
+  if(document.getElementById("player").classList.contains("on")) return;
+  if(!activeDeck) return;
+  if(e.key === "ArrowRight") activeDeck.next();
+  if(e.key === "ArrowLeft") activeDeck.prev();
+});
+var tx = null;
+document.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener("touchend", function(e){
+  if(tx === null || !activeDeck) return;
+  if(document.getElementById("player").classList.contains("on")) return;
+  var dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx) > 50){ dx < 0 ? activeDeck.next() : activeDeck.prev(); }
+  tx = null;
+}, {passive:true});
+
+/* ===== 灯箱 ===== */
+function openLB(src, cap){
+  var lbIn = document.getElementById("lbIn");
+  lbIn.innerHTML = "";
+  var img = document.createElement("img");
+  img.src = src; img.alt = cap;
+  lbIn.appendChild(img);
+  document.getElementById("lbCap").textContent = cap + " ｜ 点击空白处关闭";
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLB(e){
+  if(e.target.id === "lightbox" || e.target.id === "lbCap"){
+    document.getElementById("lightbox").classList.remove("open");
+  }
+}
+
+window.addEventListener("resize", function(){ if(activeDeck) activeDeck.fitAll(); });
+window.addEventListener("load", function(){ if(activeDeck) activeDeck.fitAll(); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(activeDeck) activeDeck.fitAll(); });
+</script>
+</body>
+</html>
